@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+{% from "components.html" import page_header %}
+
+{% block title %}Prediction History | ESTATIQ{% endblock %}
+{% block page_title %}Prediction History{% endblock %}
+
+{% block content %}
+
+{{ page_header(
+    "Property Prediction History",
+    "Access, review, search, and export previously generated property price predictions."
+) }}
+
+<div class="card">
+  <h2 class="card__title">Prediction Records</h2>
+  <p class="card__sub">View and manage your saved property valuation results and associated prediction details.</p>
+
+  <div class="grid grid--2" style="margin-top: 20px;">
+    <div class="field">
+      <label for="history-search">Search Prediction Records</label>
+      <input
+        class="input"
+        id="history-search"
+        type="text"
+        placeholder="Search by location or machine learning model..."
+      >
+    </div>
+
+    <div class="field">
+      <label for="history-filter">Filter by Property Location</label>
+      <select class="select" id="history-filter">
+        <option value="">All Locations</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:10px; margin:20px 0; flex-wrap:wrap;">
+    <button class="btn btn--primary" id="export-history" type="button">
+      Export Prediction Records (CSV)
+    </button>
+
+    <button class="btn btn--ghost" id="clear-history" type="button">
+      Clear Prediction History
+    </button>
+  </div>
+
+  <p id="history-count" class="card__sub"></p>
+
+  <div style="overflow-x:auto; margin-top:16px;">
+    <table style="width:100%; border-collapse:collapse; min-width:850px;">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding:12px;">Prediction Date</th>
+          <th style="text-align:left; padding:12px;">Property Location</th>
+          <th style="text-align:left; padding:12px;">Property Area (sq. ft.)</th>
+          <th style="text-align:left; padding:12px;">Bedroom Configuration (BHK)</th>
+          <th style="text-align:left; padding:12px;">Estimated Market Value</th>
+          <th style="text-align:left; padding:12px;">Price per sq. ft.</th>
+          <th style="text-align:left; padding:12px;">Prediction Model</th>
+        </tr>
+      </thead>
+
+      <tbody id="history-table-body"></tbody>
+    </table>
+  </div>
+
+  <p id="history-empty" class="card__sub" style="display:none; padding:20px 0;">
+    No matching prediction records are available. Generate a property price estimate to create your first record.
+  </p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

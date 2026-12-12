@@ -1,0 +1,156 @@
+
+{% extends "base.html" %}
+{% from "components.html" import page_header %}
+
+{% block title %}About ESTATIQ | Project Overview{% endblock %}
+{% block page_title %}About ESTATIQ{% endblock %}
+
+{% block content %}
+
+{{ page_header(
+    "About ESTATIQ",
+    "An intelligent real estate price prediction platform powered by machine learning and data-driven market insights."
+) }}
+
+<div class="stack">
+
+    <section class="card">
+        <h2 class="card__title">1. Project Overview</h2>
+        <p class="card__sub">
+            ESTATIQ is a machine learning-based real estate price prediction
+            system designed to estimate residential property values in
+            Bengaluru. It analyzes property characteristics and historical
+            housing data to generate estimated market prices.
+        </p>
+        <p class="card__sub">
+            The platform also provides property comparison, market analytics,
+            prediction history, and model performance evaluation.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">2. Project Objectives</h2>
+        <ul>
+            <li>Estimate residential property prices using machine learning.</li>
+            <li>Analyze property details and housing market patterns.</li>
+            <li>Compare estimated values of different properties.</li>
+            <li>Provide location-wise and property-category insights.</li>
+            <li>Present model evaluation results through an interactive dashboard.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">3. Dataset and Preprocessing</h2>
+        <p class="card__sub">
+            ESTATIQ uses a Bengaluru residential property dataset containing
+            information about property locations, area classifications,
+            bedroom configurations, property sizes, and prices.
+        </p>
+
+        <h3>Data preprocessing activities</h3>
+        <ul>
+            <li>Loading and validating the raw property dataset.</li>
+            <li>Handling missing and inconsistent values.</li>
+            <li>Standardizing property location and area information.</li>
+            <li>Converting property size and BHK values into usable formats.</li>
+            <li>Identifying and removing price-per-square-foot outliers.</li>
+            <li>Preparing cleaned data for machine learning.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">4. Machine Learning Methodology</h2>
+        <p class="card__sub">
+            ESTATIQ follows a supervised machine learning regression approach.
+            Property characteristics are used as input features, while
+            property price is the target variable.
+        </p>
+
+        <h3>Model development workflow</h3>
+        <ol>
+            <li>Load the cleaned property dataset.</li>
+            <li>Prepare input features and target values.</li>
+            <li>Apply the required preprocessing and feature transformations.</li>
+            <li>Train and evaluate the regression models.</li>
+            <li>Select the best-performing model based on evaluation metrics.</li>
+            <li>Use the trained model to generate property price estimates.</li>
+        </ol>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">5. Technology Stack</h2>
+
+        <div class="grid grid--2">
+            <div>
+                <h3>Programming and Backend</h3>
+                <ul>
+                    <li>Python</li>
+                    <li>Flask</li>
+                    <li>NumPy</li>
+                    <li>Pandas</li>
+                    <li>Scikit-learn</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Frontend and Visualization</h3>
+                <ul>
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>JavaScript</li>
+                    <li>Jinja Templates</li>
+                    <li>Chart.js</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">6. Key Application Features</h2>
+        <ul>
+            <li><strong>Market Overview:</strong> Displays dataset statistics and important market indicators.</li>
+            <li><strong>Price Prediction:</strong> Estimates property values using the trained machine learning model.</li>
+            <li><strong>Property Comparison:</strong> Compares property valuations and characteristics.</li>
+            <li><strong>Market Analytics:</strong> Visualizes location-wise prices, BHK comparisons, and area classifications.</li>
+            <li><strong>Model Performance:</strong> Presents model evaluation metrics and comparisons.</li>
+            <li><strong>Prediction History:</strong> Stores, searches, and exports previously generated predictions.</li>
+        </ul>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">7. Model Evaluation</h2>
+        <p class="card__sub">
+            The trained models are evaluated using standard regression
+            performance metrics, including R² score, Mean Absolute Error
+            (MAE), and Root Mean Squared Error (RMSE).
+        </p>
+        <p class="card__sub">
+            Visit the Model Performance page to view the saved evaluation
+            results and compare the available models.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2 class="card__title">8. Limitations and Future Scope</h2>
+
+        <h3>Current limitations</h3>
+        <ul>
+            <li>Prediction accuracy depends on the quality and coverage of the dataset.</li>
+            <li>Actual property prices may vary due to market fluctuations and property-specific conditions.</li>
+            <li>Predictions are estimates and should not be treated as official property valuations.</li>
+            <li>The model may not fully capture every real-world factor influencing property prices.</li>
+        </ul>
+
+        <h3>Future enhancements</h3>
+        <ul>
+            <li>Integrate regularly updated real estate datasets.</li>
+            <li>Expand property coverage to additional cities.</li>
+            <li>Improve prediction accuracy through model optimization.</li>
+            <li>Introduce interactive geographical market visualizations.</li>
+            <li>Enhance user experience with additional analytical features.</li>
+        </ul>
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+{% from "components.html" import page_header, kpi %}
+
+{% block title %}Market Overview | ESTATIQ{% endblock %}
+{% block page_title %}Market Overview{% endblock %}
+
+{% block content %}
+
+{{ page_header(
+    "Real Estate Market Overview",
+    "Explore key insights from the Bengaluru housing market dataset and evaluate the machine learning model powering ESTATIQ's property price predictions."
+) }}
+
+{% if dataset and summary %}
+<div class="grid grid--kpi">
+
+  {{ kpi(
+      "Total Properties",
+      dataset.rows_clean|intfmt,
+      "Verified records from " ~ (dataset.rows_raw|intfmt) ~ " raw listings",
+      "home",
+      countup=dataset.rows_clean
+  ) }}
+
+  {{ kpi(
+      "Average Property Price",
+      dataset.price_mean_lakhs|lakhs,
+      "Mean property value across the dataset",
+      "tag",
+      "navy"
+  ) }}
+
+  {{ kpi(
+      "Maximum Property Price",
+      dataset.price_max_lakhs|lakhs,
+      "Highest recorded property value",
+      "arrow-up"
+  ) }}
+
+  {{ kpi(
+      "Minimum Property Price",
+      dataset.price_min_lakhs|lakhs,
+      "Lowest recorded property value",
+      "arrow-down",
+      "navy"
+  ) }}
+
+  {{ kpi(
+      "Model R² Score",
+      '%.3f'|format(summary.r2),
+      summary.name ~ " · Independent test dataset",
+      "target",
+      "amber"
+  ) }}
+
+</div>
+{% endif %}
+
+<section class="stack" style="margin-top:24px">
+
+    <div class="page-header">
+        <h2>Market Insights</h2>
+        <p>Explore actual property price patterns and market comparisons from the cleaned Bengaluru housing dataset.</p>
+    </div>
+
+    <div class="grid grid--2">
+
+        <div class="card">
+            <h3 class="card__title">Location-wise Property Prices</h3>
+            <p class="card__sub">Average property prices across major locations.</p>
+            <div style="height:280px; position:relative; margin-top:16px;">
+                <canvas id="overview-location-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Price by BHK Configuration</h3>
+            <p class="card__sub">Average market value across bedroom configurations.</p>
+            <div style="height:280px; position:relative; margin-top:16px;">
+                <canvas id="overview-bhk-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Property Area Classification</h3>
+            <p class="card__sub">Average property prices across different area types.</p>
+            <div style="height:280px; position:relative; margin-top:16px;">
+                <canvas id="overview-area-chart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 class="card__title">Market Summary</h3>
+            <p class="card__sub">Key indicators calculated from the property dataset.</p>
+
+            <div style="margin-top:20px">
+                <p class="card__sub">Total Properties Analyzed</p>
+                <h2 id="overview-total-properties">--</h2>
+
+                <p class="card__sub" style="margin-top:18px">Average Price per sq. ft.</p>
+                <h2 id="overview-average-sqft">--</h2>
+
+                <p class="card__sub" style="margin-top:18px">Median Property Price</p>
+                <h2 id="overview-median-price">--</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:8px">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+            <div>
+                <h3 class="card__title">Recent Property Predictions</h3>
+                <p class="card__sub">Your five latest property price estimates.</p>
+            </div>
+
+            <a href="{{ url_for('pages.history') }}" class="btn btn--secondary">
+                View All Predictions
+            </a>
+        </div>
+
+        <div style="overflow-x:auto; margin-top:16px">
+            <table style="width:100%; border-collapse:collapse; min-width:650px">
+                <thead>
+                    <tr>
+                        <th style="text-align:left;padding:12px">Date</th>
+                        <th style="text-align:left;padding:12px">Location</th>
+                        <th style="text-align:left;padding:12px">BHK</th>
+                        <th style="text-align:left;padding:12px">Estimated Price</th>
+                    </tr>
+                </thead>
+                <tbody id="overview-history-body"></tbody>
+            </table>
+        </div>
+
+        <p id="overview-history-empty" class="card__sub" style="display:none;padding:16px 0">
+            No prediction records yet. Generate your first property price estimate to see it here.
+        </p>
+    </div>
+
+    <p id="overview-error" class="error-message" hidden></p>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}Market Analytics | ESTATIQ{% endblock %}
+{% block page_title %}Market Analytics{% endblock %}
+
+{% block content %}
+
+<section class="analytics-page">
+
+    <div class="page-header">
+        <h2>Real Estate Market Analytics</h2>
+        <p>Analyze Bengaluru's residential property market through interactive visualizations, location-based comparisons, and key pricing indicators.</p>
+    </div>
+
+    <!-- Property Filters -->
+    <div class="card analytics-filter-card">
+        <h3>Property Search & Filters</h3>
+        <p>Refine the dataset using location, property classification, price range, and bedroom configuration.</p>
+
+        <form id="analytics-filter-form" class="analytics-filters">
+
+            <div class="form-group">
+                <label for="filter-location">Property Location</label>
+                <input type="text" id="filter-location"
+                       placeholder="Enter location name">
+            </div>
+
+            <div class="form-group">
+                <label for="filter-area-type">Property Area Classification</label>
+                <select id="filter-area-type">
+                    <option value="">All Area Types</option>
+                    <option value="Super built-up Area">Super built-up Area</option>
+                    <option value="Built-up Area">Built-up Area</option>
+                    <option value="Carpet Area">Carpet Area</option>
+                    <option value="Plot Area">Plot Area</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filter-min-price">Minimum Price (₹ Lakhs)</label>
+                <input type="number" id="filter-min-price"
+                       min="0" placeholder="Enter minimum price">
+            </div>
+
+            <div class="form-group">
+                <label for="filter-max-price">Maximum Price (₹ Lakhs)</label>
+                <input type="number" id="filter-max-price"
+                       min="0" placeholder="Enter maximum price">
+            </div>
+
+            <div class="form-group">
+                <label for="filter-min-bhk">Minimum Bedroom Configuration (BHK)</label>
+                <input type="number" id="filter-min-bhk"
+                       min="1" placeholder="Enter minimum BHK">
+            </div>
+
+            <div class="form-group">
+                <label for="filter-max-bhk">Maximum Bedroom Configuration (BHK)</label>
+                <input type="number" id="filter-max-bhk"
+                       min="1" placeholder="Enter maximum BHK">
+            </div>
+
+            <div class="analytics-filter-actions">
+                <button type="submit" class="btn btn-primary">
+                    Apply Filters
+                </button>
+
+                <button type="reset" id="reset-analytics"
+                        class="btn btn-secondary">
+                    Clear All Filters
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Market Summary -->
+    <div class="analytics-summary-grid">
+
+        <div class="card analytics-stat">
+            <p>Total Properties Analyzed</p>
+            <h2 id="total-properties">--</h2>
+        </div>
+
+        <div class="card analytics-stat">
+            <p>Average Property Price</p>
+            <h2 id="average-price">--</h2>
+        </div>
+
+        <div class="card analytics-stat">
+            <p>Median Property Price</p>
+            <h2 id="median-price">--</h2>
+        </div>
+
+        <div class="card analytics-stat">
+            <p>Average Price per sq. ft.</p>
+            <h2 id="average-price-sqft">--</h2>
+        </div>
+
+    </div>
+
+    <!-- Market Visualization -->
+    <div class="analytics-chart-grid">
+
+        <div class="card analytics-chart-card">
+            <h3>Location-wise Property Price Analysis</h3>
+            <canvas id="location-chart"></canvas>
+        </div>
+
+        <div class="card analytics-chart-card">
+            <h3>Average Property Price by BHK Configuration</h3>
+            <canvas id="bhk-chart"></canvas>
+        </div>
+
+        <div class="card analytics-chart-card">
+            <h3>Property Area Classification Analysis</h3>
+            <canvas id="area-chart"></canvas>
+        </div>
+
+    </div>
+
+    <p id="analytics-error" class="error-message" hidden></p>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,52 @@
+
+{% from "components.html" import icon %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Market Overview{% endblock %} · ESTATIQ</title>
+  <meta name="description" content="ESTATIQ – Intelligent real estate price analysis powered by machine learning. Make informed property decisions through data-driven insights.">
+  <link rel="icon" href="data:image/svg+xml,*<*&#x73;vg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>*<*&#x72;ect width='32' height='32' rx='9' fill='%2314B8A6'/>*<*&#x70;ath d='M7 15l9-8 9 8M9 14v10h14V14' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/>*<*/svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="app">
+  {% include "partials/_sidebar.html" %}
+  <div class="scrim" data-sidebar-close></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" type="button" aria-label="Open navigation menu" data-sidebar-toggle>{{ icon('menu', 22) }}</button>
+      <div class="topbar__title">{% block page_title %}Market Overview{% endblock %}</div>
+      <div class="topbar__spacer"></div>
+      {% if model_info %}
+      <div class="pill pill--model"><span class="dot"></span><span>Active Model: <strong>{{ model_info.name }}</strong></span></div>
+      {% endif %}
+    </header>
+
+    <main class="content">
+      {% if not artifacts_ready %}
+      <div class="banner" role="alert">
+        {{ icon('alert', 20) }}
+        <div>
+          <strong>Trained model artifacts are unavailable.</strong>
+          Run <code>python -m src.train</code> from the project directory to generate the required model files, then refresh this page.
+        </div>
+      </div>
+      {% endif %}
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">ESTATIQ · Data-Driven Property Insights, Powered by Machine Learning.</footer>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

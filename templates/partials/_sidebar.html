@@ -1,0 +1,41 @@
+
+{% from "components.html" import icon %}
+
+<aside class="sidebar" aria-label="Primary navigation">
+  <a class="brand" href="{{ url_for('pages.overview') }}">
+    <span class="brand__mark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 11l9-8 9 8"/>
+        <path d="M5.5 10v10h13V10"/>
+        <path d="M9 20v-6h6v6"/>
+      </svg>
+    </span>
+    <span>
+      <div class="brand__name">ESTATIQ</div>
+      <div class="brand__sub">Real Estate Price Intelligence</div>
+    </span>
+  </a>
+
+  <div class="nav__label">Workspace</div>
+  <nav class="nav">
+    {% for item in nav_items %}
+    <a class="nav__link {{ 'is-active' if active == item.endpoint }}" href="{{ url_for(item.endpoint) }}"
+       {% if active == item.endpoint %}aria-current="page"{% endif %}>
+      {{ icon(item.icon, 20) }}<span>{{ item.label }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="sidebar__foot">
+    <div class="model-card">
+      <div class="model-card__label">Model Information</div>
+      {% if model_info %}
+      <div class="model-card__name"><span class="dot"></span>{{ model_info.name }}</div>
+      <div class="model-card__meta">Test R² Score: {{ '%.3f'|format(model_info.r2) }} · Trained: {{ model_info.trained_at }}</div>
+      {% else %}
+      <div class="model-card__name"><span class="dot dot--warn"></span>Model Not Trained</div>
+      <div class="model-card__meta">Run <code>python -m src.train</code> to generate model files.</div>
+      {% endif %}
+    </div>
+  </div>
+</aside>

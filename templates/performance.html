@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Model Performance | ESTATIQ{% endblock %}
+{% block page_title %}Model Performance{% endblock %}
+
+{% block content %}
+
+<section class="performance-page">
+
+    <div class="page-header">
+        <div>
+            <h2>Model Performance Analysis</h2>
+            <p>Assess, evaluate, and compare machine learning models based on their predictive accuracy and performance metrics.</p>
+        </div>
+    </div>
+
+    <div id="performance-error" class="performance-error" hidden></div>
+
+    <div class="performance-summary">
+        <div class="performance-card">
+            <h4>Best Performing Model</h4>
+            <p id="best-model">Loading...</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Highest R² Score</h4>
+            <p id="best-r2">Loading...</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Lowest Mean Absolute Error (MAE)</h4>
+            <p id="best-mae">Loading...</p>
+        </div>
+
+        <div class="performance-card">
+            <h4>Lowest Root Mean Squared Error (RMSE)</h4>
+            <p id="best-rmse">Loading...</p>
+        </div>
+    </div>
+
+    <div class="performance-chart-card">
+        <h3>Comparative Model Analysis</h3>
+        <p>Visual comparison of the R² scores achieved by the trained machine learning algorithms.</p>
+
+        <div class="performance-chart-container">
+            <canvas id="model-comparison-chart"></canvas>
+        </div>
+    </div>
+
+    <div class="performance-chart-card">
+        <h3>Detailed Model Evaluation</h3>
+        <p>Performance comparison using standard regression evaluation metrics.</p>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Machine Learning Model</th>
+                        <th>R² Score</th>
+                        <th>Mean Absolute Error (MAE)</th>
+                        <th>Root Mean Squared Error (RMSE)</th>
+                    </tr>
+                </thead>
+                <tbody id="performance-table-body">
+                    <tr>
+                        <td colspan="4">Loading evaluation results...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="performance-note">
+        The evaluation results are obtained from the saved model training outputs.
+        A higher R² score and lower MAE and RMSE values generally indicate stronger predictive performance.
+    </p>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/performance.js') }}"></script>
+{% endblock %}

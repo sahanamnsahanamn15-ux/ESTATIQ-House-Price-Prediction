@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+{% from "components.html" import page_header %}
+
+{% block title %}Property Price Prediction | ESTATIQ{% endblock %}
+{% block page_title %}Property Price Prediction{% endblock %}
+
+{% block content %}
+
+{{ page_header(
+    "Property Price Prediction",
+    "Generate data-driven property value estimates using machine learning. Enter the property specifications below to obtain an estimated market price."
+) }}
+
+<div class="card">
+  <h2 class="card__title">Property Specifications</h2>
+  <p class="card__sub">Provide accurate property details to generate a reliable price estimate.</p>
+
+  <form id="prediction-form" class="stack" style="margin-top: 22px;">
+
+    <div class="grid grid--2">
+      <div class="field">
+        <label for="total_sqft">Built-up Area (sq. ft.)</label>
+        <input class="input" id="total_sqft" name="total_sqft"
+               type="number" min="1" step="any" placeholder="e.g. 1200" required>
+      </div>
+
+      <div class="field">
+        <label for="bhk">Number of Bedrooms (BHK)</label>
+        <input class="input" id="bhk" name="bhk"
+               type="number" min="1" step="1" placeholder="e.g. 2" required>
+      </div>
+
+      <div class="field">
+        <label for="bath">Number of Bathrooms</label>
+        <input class="input" id="bath" name="bath"
+               type="number" min="0" step="1" placeholder="e.g. 2" required>
+      </div>
+
+      <div class="field">
+        <label for="balcony">Number of Balconies</label>
+        <input class="input" id="balcony" name="balcony"
+               type="number" min="0" step="1" placeholder="e.g. 1" required>
+      </div>
+
+      <div class="field">
+        <label for="location">Property Location</label>
+        <select class="select" id="location" name="location" required>
+          <option value="">Select property location</option>
+          {% for item in metadata.get("locations", []) %}
+          <option value="{{ item.name }}">{{ item.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="area_type">Property Area Type</label>
+        <select class="select" id="area_type" name="area_type" required>
+          <option value="">Select property area type</option>
+          {% for item in metadata.get("area_types", []) %}
+          <option value="{{ item }}">{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="availability_status">Property Availability Status</label>
+        <select class="select" id="availability_status" name="availability_status" required>
+          <option value="">Select availability status</option>
+          {% for item in metadata.get("availability_options", []) %}
+          <option value="{{ item }}">{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <button class="btn btn--primary" id="predict-button" type="submit">
+        Generate Property Price Estimate
+      </button>
+    </div>
+
+    <p id="prediction-error" role="alert" style="color: var(--rose);"></p>
+
+  </form>
+</div>
+
+<div id="prediction-result" class="card" style="display: none; margin-top: 22px;">
+  <span class="badge">Prediction Successfully Generated</span>
+
+  <h2 class="card__title" style="margin-top: 14px;">Estimated Market Value</h2>
+
+  <div id="result-price" style="font-size: 32px; font-weight: 800; color: var(--teal-600); margin: 12px 0;"></div>
+
+  <p class="card__sub">Predicted property value in Indian Rupees (INR).</p>
+
+  <div class="grid grid--2" style="margin-top: 22px;">
+    <div>
+      <p class="card__sub">Estimated Price per sq. ft.</p>
+      <h3 id="result-per-sqft"></h3>
+    </div>
+
+    <div>
+      <p class="card__sub">Prediction Model</p>
+      <h3 id="result-model"></h3>
+    </div>
+
+    <div>
+      <p class="card__sub">Lower Prediction Bound</p>
+      <h3 id="result-lower"></h3>
+    </div>
+
+    <div>
+      <p class="card__sub">Upper Prediction Bound</p>
+      <h3 id="result-upper"></h3>
+    </div>
+  </div>
+
+  <p class="card__sub" style="margin-top: 18px;">
+    The estimated value range represents the model's 80% prediction interval, indicating the uncertainty associated with the prediction.
+  </p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

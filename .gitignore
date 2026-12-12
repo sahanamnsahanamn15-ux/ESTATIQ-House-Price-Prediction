@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.vscode/
+.env
+.env.*
+!.env.example
+instance/
+.DS_Store
+Thumbs.db
+
+models/all_models.joblib

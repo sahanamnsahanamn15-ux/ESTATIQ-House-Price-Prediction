@@ -1,0 +1,6742 @@
+{
+  "cleaning_report": [
+    {
+      "step": "Raw dataset",
+      "rows_before": 13320,
+      "rows_after": 13320,
+      "rows_removed": 0,
+      "note": ""
+    },
+    {
+      "step": "Remove duplicate rows",
+      "rows_before": 13320,
+      "rows_after": 12791,
+      "rows_removed": 529,
+      "note": ""
+    },
+    {
+      "step": "Drop rows missing location / bedrooms / area / price",
+      "rows_before": 12791,
+      "rows_after": 12774,
+      "rows_removed": 17,
+      "note": "Includes areas in units that could not be converted to sq ft"
+    },
+    {
+      "step": "Remove implausible size",
+      "rows_before": 12774,
+      "rows_after": 12036,
+      "rows_removed": 738,
+      "note": "Less than 300 sq ft per bedroom"
+    },
+    {
+      "step": "Remove extreme areas",
+      "rows_before": 12036,
+      "rows_after": 11995,
+      "rows_removed": 41,
+      "note": "More than 10,000 sq ft (mostly acre-sized plots; too sparse to model)"
+    },
+    {
+      "step": "Remove implausible bathroom count",
+      "rows_before": 11995,
+      "rows_after": 11987,
+      "rows_removed": 8,
+      "note": "More than bedrooms + 2 bathrooms"
+    },
+    {
+      "step": "Remove price-per-sq-ft outliers",
+      "rows_before": 11987,
+      "rows_after": 11013,
+      "rows_removed": 974,
+      "note": "Per-location IQR x 1.5 (global range for small locations)"
+    }
+  ],
+  "features": {
+    "numeric": [
+      "total_sqft",
+      "bhk",
+      "bath",
+      "balcony"
+    ],
+    "categorical": [
+      "location",
+      "area_type",
+      "availability_status"
+    ]
+  },
+  "target_unit": "INR lakhs (1 lakh = 100,000)",
+  "dataset": {
+    "rows_raw": 13320,
+    "rows_clean": 11013,
+    "price_mean_lakhs": 91.63010714610006,
+    "price_median_lakhs": 67.0,
+    "price_max_lakhs": 1800.0,
+    "price_min_lakhs": 9.0,
+    "n_locations": 1105
+  },
+  "ranges": {
+    "total_sqft": {
+      "min": 300.0,
+      "max": 10000.0
+    },
+    "bhk": {
+      "min": 1.0,
+      "max": 16.0
+    },
+    "bath": {
+      "min": 1.0,
+      "max": 16.0
+    },
+    "balcony": {
+      "min": 0.0,
+      "max": 3.0
+    }
+  },
+  "area_types": [
+    "Built-up Area",
+    "Carpet Area",
+    "Plot Area",
+    "Super built-up Area"
+  ],
+  "availability_options": [
+    "Ready to Move",
+    "Under Construction"
+  ],
+  "locations": [
+    {
+      "name": "Whitefield",
+      "listings": 481,
+      "median_price_per_sqft": 5514.864282636794,
+      "known_to_model": true
+    },
+    {
+      "name": "Sarjapur Road",
+      "listings": 362,
+      "median_price_per_sqft": 5645.095033721644,
+      "known_to_model": true
+    },
+    {
+      "name": "Electronic City",
+      "listings": 275,
+      "median_price_per_sqft": 4540.229885057472,
+      "known_to_model": true
+    },
+    {
+      "name": "Thanisandra",
+      "listings": 229,
+      "median_price_per_sqft": 5738.132498695879,
+      "known_to_model": true
+    },
+    {
+      "name": "Kanakpura Road",
+      "listings": 229,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Yelahanka",
+      "listings": 192,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Marathahalli",
+      "listings": 156,
+      "median_price_per_sqft": 5447.582292849035,
+      "known_to_model": true
+    },
+    {
+      "name": "Hebbal",
+      "listings": 155,
+      "median_price_per_sqft": 7148.28897338403,
+      "known_to_model": true
+    },
+    {
+      "name": "Raja Rajeshwari Nagar",
+      "listings": 153,
+      "median_price_per_sqft": 4225.352112676056,
+      "known_to_model": true
+    },
+    {
+      "name": "Hennur Road",
+      "listings": 144,
+      "median_price_per_sqft": 5862.05194035746,
+      "known_to_model": true
+    },
+    {
+      "name": "Uttarahalli",
+      "listings": 140,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Bannerghatta Road",
+      "listings": 139,
+      "median_price_per_sqft": 5256.940342587123,
+      "known_to_model": true
+    },
+    {
+      "name": "7th Phase JP Nagar",
+      "listings": 126,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": true
+    },
+    {
+      "name": "Electronic City Phase II",
+      "listings": 122,
+      "median_price_per_sqft": 2976.228070175439,
+      "known_to_model": true
+    },
+    {
+      "name": "Rajaji Nagar",
+      "listings": 97,
+      "median_price_per_sqft": 13600.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Haralur Road",
+      "listings": 95,
+      "median_price_per_sqft": 5540.16620498615,
+      "known_to_model": true
+    },
+    {
+      "name": "Bellandur",
+      "listings": 88,
+      "median_price_per_sqft": 5295.033901411032,
+      "known_to_model": true
+    },
+    {
+      "name": "Electronics City Phase 1",
+      "listings": 86,
+      "median_price_per_sqft": 4738.453534128167,
+      "known_to_model": true
+    },
+    {
+      "name": "Hoodi",
+      "listings": 82,
+      "median_price_per_sqft": 5607.017543859649,
+      "known_to_model": true
+    },
+    {
+      "name": "Yeshwanthpur",
+      "listings": 75,
+      "median_price_per_sqft": 5519.37984496124,
+      "known_to_model": true
+    },
+    {
+      "name": "Harlur",
+      "listings": 75,
+      "median_price_per_sqft": 6599.832915622389,
+      "known_to_model": true
+    },
+    {
+      "name": "Kasavanhalli",
+      "listings": 74,
+      "median_price_per_sqft": 5592.246263053717,
+      "known_to_model": true
+    },
+    {
+      "name": "Chandapura",
+      "listings": 74,
+      "median_price_per_sqft": 2700.0,
+      "known_to_model": true
+    },
+    {
+      "name": "KR Puram",
+      "listings": 74,
+      "median_price_per_sqft": 4223.489758879958,
+      "known_to_model": true
+    },
+    {
+      "name": "Sarjapur",
+      "listings": 71,
+      "median_price_per_sqft": 3586.9565217391305,
+      "known_to_model": true
+    },
+    {
+      "name": "Hormavu",
+      "listings": 68,
+      "median_price_per_sqft": 4714.285714285714,
+      "known_to_model": true
+    },
+    {
+      "name": "Hosa Road",
+      "listings": 66,
+      "median_price_per_sqft": 4989.33483935743,
+      "known_to_model": true
+    },
+    {
+      "name": "Koramangala",
+      "listings": 66,
+      "median_price_per_sqft": 8865.566037735849,
+      "known_to_model": true
+    },
+    {
+      "name": "Old Madras Road",
+      "listings": 66,
+      "median_price_per_sqft": 5718.592654952197,
+      "known_to_model": true
+    },
+    {
+      "name": "JP Nagar",
+      "listings": 66,
+      "median_price_per_sqft": 5643.90243902439,
+      "known_to_model": true
+    },
+    {
+      "name": "Kengeri",
+      "listings": 65,
+      "median_price_per_sqft": 4166.666666666667,
+      "known_to_model": true
+    },
+    {
+      "name": "Varthur",
+      "listings": 65,
+      "median_price_per_sqft": 4299.0990990990995,
+      "known_to_model": true
+    },
+    {
+      "name": "Begur Road",
+      "listings": 64,
+      "median_price_per_sqft": 3700.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Kaggadasapura",
+      "listings": 62,
+      "median_price_per_sqft": 4234.726292705921,
+      "known_to_model": true
+    },
+    {
+      "name": "Jakkur",
+      "listings": 60,
+      "median_price_per_sqft": 6184.5606166576,
+      "known_to_model": true
+    },
+    {
+      "name": "Banashankari",
+      "listings": 58,
+      "median_price_per_sqft": 5585.714285714286,
+      "known_to_model": true
+    },
+    {
+      "name": "Kothanur",
+      "listings": 57,
+      "median_price_per_sqft": 4913.793103448276,
+      "known_to_model": true
+    },
+    {
+      "name": "Ramamurthy Nagar",
+      "listings": 55,
+      "median_price_per_sqft": 4687.5,
+      "known_to_model": true
+    },
+    {
+      "name": "Akshaya Nagar",
+      "listings": 51,
+      "median_price_per_sqft": 5076.923076923077,
+      "known_to_model": true
+    },
+    {
+      "name": "Panathur",
+      "listings": 49,
+      "median_price_per_sqft": 6051.437216338881,
+      "known_to_model": true
+    },
+    {
+      "name": "Nagarbhavi",
+      "listings": 47,
+      "median_price_per_sqft": 5294.117647058823,
+      "known_to_model": true
+    },
+    {
+      "name": "Hulimavu",
+      "listings": 47,
+      "median_price_per_sqft": 5258.964143426295,
+      "known_to_model": true
+    },
+    {
+      "name": "Mysore Road",
+      "listings": 45,
+      "median_price_per_sqft": 4933.333333333333,
+      "known_to_model": true
+    },
+    {
+      "name": "Ramagondanahalli",
+      "listings": 45,
+      "median_price_per_sqft": 4271.186440677966,
+      "known_to_model": true
+    },
+    {
+      "name": "8th Phase JP Nagar",
+      "listings": 45,
+      "median_price_per_sqft": 4335.260115606937,
+      "known_to_model": true
+    },
+    {
+      "name": "Jigani",
+      "listings": 45,
+      "median_price_per_sqft": 5251.539444638085,
+      "known_to_model": true
+    },
+    {
+      "name": "Jalahalli",
+      "listings": 45,
+      "median_price_per_sqft": 6166.666666666667,
+      "known_to_model": true
+    },
+    {
+      "name": "Rachenahalli",
+      "listings": 45,
+      "median_price_per_sqft": 4960.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Gottigere",
+      "listings": 44,
+      "median_price_per_sqft": 4217.030158159344,
+      "known_to_model": true
+    },
+    {
+      "name": "Malleshwaram",
+      "listings": 44,
+      "median_price_per_sqft": 12268.281004172652,
+      "known_to_model": true
+    },
+    {
+      "name": "Hosur Road",
+      "listings": 44,
+      "median_price_per_sqft": 5889.447236180904,
+      "known_to_model": true
+    },
+    {
+      "name": "Kundalahalli",
+      "listings": 43,
+      "median_price_per_sqft": 7424.593967517401,
+      "known_to_model": true
+    },
+    {
+      "name": "Balagere",
+      "listings": 43,
+      "median_price_per_sqft": 6324.110671936759,
+      "known_to_model": true
+    },
+    {
+      "name": "Thigalarapalya",
+      "listings": 43,
+      "median_price_per_sqft": 7367.072389493914,
+      "known_to_model": true
+    },
+    {
+      "name": "Brookefield",
+      "listings": 43,
+      "median_price_per_sqft": 5877.551020408163,
+      "known_to_model": true
+    },
+    {
+      "name": "Bhoganhalli",
+      "listings": 42,
+      "median_price_per_sqft": 5798.926628071657,
+      "known_to_model": true
+    },
+    {
+      "name": "Budigere",
+      "listings": 42,
+      "median_price_per_sqft": 4991.307258382583,
+      "known_to_model": true
+    },
+    {
+      "name": "Hennur",
+      "listings": 41,
+      "median_price_per_sqft": 4501.99203187251,
+      "known_to_model": true
+    },
+    {
+      "name": "CV Raman Nagar",
+      "listings": 40,
+      "median_price_per_sqft": 5033.35650208194,
+      "known_to_model": true
+    },
+    {
+      "name": "Bisuvanahalli",
+      "listings": 39,
+      "median_price_per_sqft": 3859.5348837209303,
+      "known_to_model": true
+    },
+    {
+      "name": "Hegde Nagar",
+      "listings": 38,
+      "median_price_per_sqft": 6582.807558033093,
+      "known_to_model": true
+    },
+    {
+      "name": "Kanakapura",
+      "listings": 38,
+      "median_price_per_sqft": 4778.11517901353,
+      "known_to_model": true
+    },
+    {
+      "name": "Horamavu Agara",
+      "listings": 38,
+      "median_price_per_sqft": 4162.723322066635,
+      "known_to_model": true
+    },
+    {
+      "name": "Indira Nagar",
+      "listings": 38,
+      "median_price_per_sqft": 11145.598871582486,
+      "known_to_model": true
+    },
+    {
+      "name": "Subramanyapura",
+      "listings": 37,
+      "median_price_per_sqft": 5413.533834586467,
+      "known_to_model": true
+    },
+    {
+      "name": "Green Glen Layout",
+      "listings": 37,
+      "median_price_per_sqft": 6686.930091185411,
+      "known_to_model": true
+    },
+    {
+      "name": "Kadugodi",
+      "listings": 36,
+      "median_price_per_sqft": 5000.76241981885,
+      "known_to_model": true
+    },
+    {
+      "name": "Talaghattapura",
+      "listings": 36,
+      "median_price_per_sqft": 5983.849361332805,
+      "known_to_model": true
+    },
+    {
+      "name": "Lakshminarayana Pura",
+      "listings": 35,
+      "median_price_per_sqft": 6527.415143603133,
+      "known_to_model": true
+    },
+    {
+      "name": "Kudlu Gate",
+      "listings": 35,
+      "median_price_per_sqft": 5324.675324675325,
+      "known_to_model": true
+    },
+    {
+      "name": "Attibele",
+      "listings": 35,
+      "median_price_per_sqft": 2870.813397129187,
+      "known_to_model": true
+    },
+    {
+      "name": "HSR Layout",
+      "listings": 35,
+      "median_price_per_sqft": 5063.291139240507,
+      "known_to_model": true
+    },
+    {
+      "name": "TC Palaya",
+      "listings": 35,
+      "median_price_per_sqft": 5500.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Devanahalli",
+      "listings": 34,
+      "median_price_per_sqft": 4869.980977465613,
+      "known_to_model": true
+    },
+    {
+      "name": "Hosakerehalli",
+      "listings": 34,
+      "median_price_per_sqft": 8952.07272937382,
+      "known_to_model": true
+    },
+    {
+      "name": "Bommanahalli",
+      "listings": 33,
+      "median_price_per_sqft": 4400.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Kalena Agrahara",
+      "listings": 33,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Vijayanagar",
+      "listings": 33,
+      "median_price_per_sqft": 6600.660066006601,
+      "known_to_model": true
+    },
+    {
+      "name": "9th Phase JP Nagar",
+      "listings": 33,
+      "median_price_per_sqft": 4497.354497354498,
+      "known_to_model": true
+    },
+    {
+      "name": "Vittasandra",
+      "listings": 33,
+      "median_price_per_sqft": 5181.818181818182,
+      "known_to_model": true
+    },
+    {
+      "name": "Channasandra",
+      "listings": 33,
+      "median_price_per_sqft": 3564.3564356435645,
+      "known_to_model": true
+    },
+    {
+      "name": "Kengeri Satellite Town",
+      "listings": 32,
+      "median_price_per_sqft": 4012.578616352201,
+      "known_to_model": true
+    },
+    {
+      "name": "5th Phase JP Nagar",
+      "listings": 32,
+      "median_price_per_sqft": 4953.703703703704,
+      "known_to_model": true
+    },
+    {
+      "name": "R.T. Nagar",
+      "listings": 32,
+      "median_price_per_sqft": 6463.768115942029,
+      "known_to_model": true
+    },
+    {
+      "name": "Tumkur Road",
+      "listings": 32,
+      "median_price_per_sqft": 6337.272279665189,
+      "known_to_model": true
+    },
+    {
+      "name": "Yelahanka New Town",
+      "listings": 32,
+      "median_price_per_sqft": 4546.570397111913,
+      "known_to_model": true
+    },
+    {
+      "name": "Sahakara Nagar",
+      "listings": 32,
+      "median_price_per_sqft": 6050.847457627118,
+      "known_to_model": true
+    },
+    {
+      "name": "Frazer Town",
+      "listings": 31,
+      "median_price_per_sqft": 9893.048128342247,
+      "known_to_model": true
+    },
+    {
+      "name": "Hebbal Kempapura",
+      "listings": 30,
+      "median_price_per_sqft": 9174.20814479638,
+      "known_to_model": true
+    },
+    {
+      "name": "Bommasandra",
+      "listings": 30,
+      "median_price_per_sqft": 3911.855158730159,
+      "known_to_model": true
+    },
+    {
+      "name": "Doddathoguru",
+      "listings": 29,
+      "median_price_per_sqft": 3725.1655629139073,
+      "known_to_model": true
+    },
+    {
+      "name": "Kammasandra",
+      "listings": 29,
+      "median_price_per_sqft": 3032.7868852459014,
+      "known_to_model": true
+    },
+    {
+      "name": "Mahadevpura",
+      "listings": 28,
+      "median_price_per_sqft": 4694.654674891573,
+      "known_to_model": true
+    },
+    {
+      "name": "Anekal",
+      "listings": 28,
+      "median_price_per_sqft": 3601.869788595974,
+      "known_to_model": true
+    },
+    {
+      "name": "Padmanabhanagar",
+      "listings": 27,
+      "median_price_per_sqft": 5600.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Somasundara Palya",
+      "listings": 27,
+      "median_price_per_sqft": 5267.11813393529,
+      "known_to_model": true
+    },
+    {
+      "name": "BTM 2nd Stage",
+      "listings": 27,
+      "median_price_per_sqft": 6363.636363636364,
+      "known_to_model": true
+    },
+    {
+      "name": "Bommasandra Industrial Area",
+      "listings": 26,
+      "median_price_per_sqft": 2888.0366972477063,
+      "known_to_model": true
+    },
+    {
+      "name": "Dodda Nekkundi",
+      "listings": 26,
+      "median_price_per_sqft": 4364.357864357864,
+      "known_to_model": true
+    },
+    {
+      "name": "Basavangudi",
+      "listings": 26,
+      "median_price_per_sqft": 9561.187214611873,
+      "known_to_model": true
+    },
+    {
+      "name": "Old Airport Road",
+      "listings": 25,
+      "median_price_per_sqft": 7110.609480812641,
+      "known_to_model": true
+    },
+    {
+      "name": "Vidyaranyapura",
+      "listings": 25,
+      "median_price_per_sqft": 4761.9047619047615,
+      "known_to_model": true
+    },
+    {
+      "name": "Kodichikkanahalli",
+      "listings": 25,
+      "median_price_per_sqft": 4622.222222222223,
+      "known_to_model": true
+    },
+    {
+      "name": "Gubbalala",
+      "listings": 25,
+      "median_price_per_sqft": 5486.381322957199,
+      "known_to_model": true
+    },
+    {
+      "name": "Ananth Nagar",
+      "listings": 25,
+      "median_price_per_sqft": 2863.4361233480176,
+      "known_to_model": true
+    },
+    {
+      "name": "Anandapura",
+      "listings": 24,
+      "median_price_per_sqft": 4274.393806602396,
+      "known_to_model": true
+    },
+    {
+      "name": "Ambedkar Nagar",
+      "listings": 24,
+      "median_price_per_sqft": 6524.402501675229,
+      "known_to_model": true
+    },
+    {
+      "name": "Chikkalasandra",
+      "listings": 23,
+      "median_price_per_sqft": 4250.467289719626,
+      "known_to_model": true
+    },
+    {
+      "name": "Ambalipura",
+      "listings": 23,
+      "median_price_per_sqft": 5699.481865284974,
+      "known_to_model": true
+    },
+    {
+      "name": "Babusapalaya",
+      "listings": 23,
+      "median_price_per_sqft": 3800.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Kothannur",
+      "listings": 22,
+      "median_price_per_sqft": 3996.1910227281596,
+      "known_to_model": true
+    },
+    {
+      "name": "Magadi Road",
+      "listings": 22,
+      "median_price_per_sqft": 4649.978938500421,
+      "known_to_model": true
+    },
+    {
+      "name": "Singasandra",
+      "listings": 22,
+      "median_price_per_sqft": 4620.580808080807,
+      "known_to_model": true
+    },
+    {
+      "name": "Ardendale",
+      "listings": 22,
+      "median_price_per_sqft": 5613.962358013432,
+      "known_to_model": true
+    },
+    {
+      "name": "Kudlu",
+      "listings": 22,
+      "median_price_per_sqft": 4302.283653846154,
+      "known_to_model": true
+    },
+    {
+      "name": "Thubarahalli",
+      "listings": 22,
+      "median_price_per_sqft": 6066.814764183186,
+      "known_to_model": true
+    },
+    {
+      "name": "Seegehalli",
+      "listings": 22,
+      "median_price_per_sqft": 4617.1454175311455,
+      "known_to_model": true
+    },
+    {
+      "name": "Sonnenahalli",
+      "listings": 22,
+      "median_price_per_sqft": 4940.4171303165185,
+      "known_to_model": true
+    },
+    {
+      "name": "Lingadheeranahalli",
+      "listings": 21,
+      "median_price_per_sqft": 6535.9477124183,
+      "known_to_model": true
+    },
+    {
+      "name": "Amruthahalli",
+      "listings": 21,
+      "median_price_per_sqft": 4666.666666666667,
+      "known_to_model": true
+    },
+    {
+      "name": "Horamavu Banaswadi",
+      "listings": 21,
+      "median_price_per_sqft": 4057.093425605536,
+      "known_to_model": true
+    },
+    {
+      "name": "1st Phase JP Nagar",
+      "listings": 21,
+      "median_price_per_sqft": 8238.993710691824,
+      "known_to_model": true
+    },
+    {
+      "name": "Iblur Village",
+      "listings": 21,
+      "median_price_per_sqft": 7264.296754250387,
+      "known_to_model": true
+    },
+    {
+      "name": "Gunjur",
+      "listings": 20,
+      "median_price_per_sqft": 4118.050789293068,
+      "known_to_model": true
+    },
+    {
+      "name": "Domlur",
+      "listings": 20,
+      "median_price_per_sqft": 8047.619047619048,
+      "known_to_model": true
+    },
+    {
+      "name": "6th Phase JP Nagar",
+      "listings": 20,
+      "median_price_per_sqft": 6535.803662836992,
+      "known_to_model": true
+    },
+    {
+      "name": "Battarahalli",
+      "listings": 20,
+      "median_price_per_sqft": 5001.968642964916,
+      "known_to_model": true
+    },
+    {
+      "name": "Banashankari Stage III",
+      "listings": 20,
+      "median_price_per_sqft": 5100.218340611354,
+      "known_to_model": true
+    },
+    {
+      "name": "Kumaraswami Layout",
+      "listings": 20,
+      "median_price_per_sqft": 5675.208140610546,
+      "known_to_model": true
+    },
+    {
+      "name": "Kaggalipura",
+      "listings": 19,
+      "median_price_per_sqft": 5263.1578947368425,
+      "known_to_model": true
+    },
+    {
+      "name": "Abbigere",
+      "listings": 19,
+      "median_price_per_sqft": 3977.2727272727275,
+      "known_to_model": true
+    },
+    {
+      "name": "Margondanahalli",
+      "listings": 19,
+      "median_price_per_sqft": 5416.666666666667,
+      "known_to_model": true
+    },
+    {
+      "name": "Sanjay nagar",
+      "listings": 18,
+      "median_price_per_sqft": 6556.497175141243,
+      "known_to_model": true
+    },
+    {
+      "name": "Rayasandra",
+      "listings": 18,
+      "median_price_per_sqft": 4458.8669091633865,
+      "known_to_model": true
+    },
+    {
+      "name": "Binny Pete",
+      "listings": 17,
+      "median_price_per_sqft": 8181.818181818182,
+      "known_to_model": true
+    },
+    {
+      "name": "EPIP Zone",
+      "listings": 17,
+      "median_price_per_sqft": 6800.0,
+      "known_to_model": true
+    },
+    {
+      "name": "Kannamangala",
+      "listings": 17,
+      "median_price_per_sqft": 5851.619644723093,
+      "known_to_model": true
+    },
+    {
+      "name": "Dasarahalli",
+      "listings": 17,
+      "median_price_per_sqft": 5081.9672131147545,
+      "known_to_model": true
+    },
+    {
+      "name": "Kalyan nagar",
+      "listings": 17,
+      "median_price_per_sqft": 5365.8536585365855,
+      "known_to_model": true
+    },
+    {
+      "name": "Kaval Byrasandra",
+      "listings": 17,
+      "median_price_per_sqft": 5084.745762711865,
+      "known_to_model": true
+    },
+    {
+      "name": "Kathriguppe",
+      "listings": 17,
+      "median_price_per_sqft": 5500.374531835207,
+      "known_to_model": true
+    },
+    {
+      "name": "Choodasandra",
+      "listings": 17,
+      "median_price_per_sqft": 4965.517241379311,
+      "known_to_model": true
+    },
+    {
+      "name": "Pai Layout",
+      "listings": 17,
+      "median_price_per_sqft": 4259.259259259259,
+      "known_to_model": true
+    },
+    {
+      "name": "HBR Layout",
+      "listings": 17,
+      "median_price_per_sqft": 7010.656197420079,
+      "known_to_model": true
+    },
+    {
+      "name": "Kogilu",
+      "listings": 16,
+      "median_price_per_sqft": 4444.055288461539,
+      "known_to_model": true
+    },
+    {
+      "name": "Basaveshwara Nagar",
+      "listings": 16,
+      "median_price_per_sqft": 7834.767884859602,
+      "known_to_model": true
+    },
+    {
+      "name": "Billekahalli",
+      "listings": 16,
+      "median_price_per_sqft": 5731.2661498708,
+      "known_to_model": true
+    },
+    {
+      "name": "Kambipura",
+      "listings": 16,
+      "median_price_per_sqft": 4424.4470029457625,
+      "known_to_model": true
+    },
+    {
+      "name": "Kaikondrahalli",
+      "listings": 16,
+      "median_price_per_sqft": 6159.51367781155,
+      "known_to_model": true
+    },
+    {
+      "name": "Cooke Town",
+      "listings": 16,
+      "median_price_per_sqft": 10755.295429208472,
+      "known_to_model": true
+    },
+    {
+      "name": "Bannerghatta",
+      "listings": 16,
+      "median_price_per_sqft": 6794.294294294295,
+      "known_to_model": true
+    },
+    {
+      "name": "Hoskote",
+      "listings": 16,
+      "median_price_per_sqft": 3356.7909922589724,
+      "known_to_model": true
+    },
+    {
+      "name": "Chikka Tirupathi",
+      "listings": 15,
+      "median_price_per_sqft": 4184.615384615385,
+      "known_to_model": true
+    },
+    {
+      "name": "Dasanapura",
+      "listings": 15,
+      "median_price_per_sqft": 5225.988700564972,
+      "known_to_model": true
+    },
+    {
+      "name": "Nagavara",
+      "listings": 15,
+      "median_price_per_sqft": 4696.0705693664795,
+      "known_to_model": true
+    },
+    {
+      "name": "Munnekollal",
+      "listings": 15,
+      "median_price_per_sqft": 4807.692307692308,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodihalli",
+      "listings": 15,
+      "median_price_per_sqft": 10478.573662808883,
+      "known_to_model": true
+    },
+    {
+      "name": "Varthur Road",
+      "listings": 15,
+      "median_price_per_sqft": 4203.98406374502,
+      "known_to_model": true
+    },
+    {
+      "name": "Yelachenahalli",
+      "listings": 15,
+      "median_price_per_sqft": 5274.725274725275,
+      "known_to_model": true
+    },
+    {
+      "name": "Benson Town",
+      "listings": 15,
+      "median_price_per_sqft": 14573.991031390135,
+      "known_to_model": true
+    },
+    {
+      "name": "Nagavarapalya",
+      "listings": 15,
+      "median_price_per_sqft": 7446.808510638298,
+      "known_to_model": true
+    },
+    {
+      "name": "Devarachikkanahalli",
+      "listings": 14,
+      "median_price_per_sqft": 4193.970061142736,
+      "known_to_model": true
+    },
+    {
+      "name": "Begur",
+      "listings": 14,
+      "median_price_per_sqft": 4798.920147021413,
+      "known_to_model": true
+    },
+    {
+      "name": "Malleshpalya",
+      "listings": 14,
+      "median_price_per_sqft": 4331.284320957298,
+      "known_to_model": true
+    },
+    {
+      "name": "Ulsoor",
+      "listings": 14,
+      "median_price_per_sqft": 8862.28813559322,
+      "known_to_model": true
+    },
+    {
+      "name": "Kereguddadahalli",
+      "listings": 14,
+      "median_price_per_sqft": 3293.8508064516127,
+      "known_to_model": true
+    },
+    {
+      "name": "Arekere",
+      "listings": 14,
+      "median_price_per_sqft": 5106.177606177606,
+      "known_to_model": false
+    },
+    {
+      "name": "Sector 2 HSR Layout",
+      "listings": 14,
+      "median_price_per_sqft": 5736.9130941965595,
+      "known_to_model": true
+    },
+    {
+      "name": "Kasturi Nagar",
+      "listings": 13,
+      "median_price_per_sqft": 5903.723887375114,
+      "known_to_model": false
+    },
+    {
+      "name": "Sarjapura - Attibele Road",
+      "listings": 13,
+      "median_price_per_sqft": 3197.158081705151,
+      "known_to_model": true
+    },
+    {
+      "name": "OMBR Layout",
+      "listings": 13,
+      "median_price_per_sqft": 6029.684601113173,
+      "known_to_model": true
+    },
+    {
+      "name": "Mallasandra",
+      "listings": 13,
+      "median_price_per_sqft": 4905.66037735849,
+      "known_to_model": true
+    },
+    {
+      "name": "HRBR Layout",
+      "listings": 13,
+      "median_price_per_sqft": 6516.853932584269,
+      "known_to_model": true
+    },
+    {
+      "name": "NGR Layout",
+      "listings": 13,
+      "median_price_per_sqft": 4504.41609421001,
+      "known_to_model": true
+    },
+    {
+      "name": "Banashankari Stage II",
+      "listings": 13,
+      "median_price_per_sqft": 10040.160642570281,
+      "known_to_model": true
+    },
+    {
+      "name": "Banaswadi",
+      "listings": 13,
+      "median_price_per_sqft": 5158.371040723982,
+      "known_to_model": false
+    },
+    {
+      "name": "BTM Layout",
+      "listings": 13,
+      "median_price_per_sqft": 5418.38134430727,
+      "known_to_model": false
+    },
+    {
+      "name": "Anjanapura",
+      "listings": 13,
+      "median_price_per_sqft": 3515.625,
+      "known_to_model": true
+    },
+    {
+      "name": "Kenchenahalli",
+      "listings": 13,
+      "median_price_per_sqft": 5177.304964539007,
+      "known_to_model": true
+    },
+    {
+      "name": "Murugeshpalya",
+      "listings": 12,
+      "median_price_per_sqft": 4853.22143544016,
+      "known_to_model": true
+    },
+    {
+      "name": "Dommasandra",
+      "listings": 12,
+      "median_price_per_sqft": 3018.803029440237,
+      "known_to_model": true
+    },
+    {
+      "name": "AECS Layout",
+      "listings": 12,
+      "median_price_per_sqft": 4839.874277947672,
+      "known_to_model": false
+    },
+    {
+      "name": "Sompura",
+      "listings": 12,
+      "median_price_per_sqft": 3916.1381254404514,
+      "known_to_model": true
+    },
+    {
+      "name": "Rajiv Nagar",
+      "listings": 12,
+      "median_price_per_sqft": 6581.196581196582,
+      "known_to_model": true
+    },
+    {
+      "name": "Konanakunte",
+      "listings": 12,
+      "median_price_per_sqft": 7744.983876746686,
+      "known_to_model": false
+    },
+    {
+      "name": "GM Palaya",
+      "listings": 12,
+      "median_price_per_sqft": 4509.567187198766,
+      "known_to_model": true
+    },
+    {
+      "name": "ITPL",
+      "listings": 12,
+      "median_price_per_sqft": 4676.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Neeladri Nagar",
+      "listings": 12,
+      "median_price_per_sqft": 3650.943396226415,
+      "known_to_model": false
+    },
+    {
+      "name": "Chamrajpet",
+      "listings": 12,
+      "median_price_per_sqft": 7629.44044578593,
+      "known_to_model": false
+    },
+    {
+      "name": "Judicial Layout",
+      "listings": 12,
+      "median_price_per_sqft": 7809.473845279472,
+      "known_to_model": true
+    },
+    {
+      "name": "Karuna Nagar",
+      "listings": 12,
+      "median_price_per_sqft": 7418.90694239291,
+      "known_to_model": false
+    },
+    {
+      "name": "Prithvi Layout",
+      "listings": 12,
+      "median_price_per_sqft": 6379.437869822485,
+      "known_to_model": false
+    },
+    {
+      "name": "Sarakki Nagar",
+      "listings": 12,
+      "median_price_per_sqft": 11265.123406549948,
+      "known_to_model": true
+    },
+    {
+      "name": "Bharathi Nagar",
+      "listings": 12,
+      "median_price_per_sqft": 4946.162492921678,
+      "known_to_model": false
+    },
+    {
+      "name": "Sultan Palaya",
+      "listings": 12,
+      "median_price_per_sqft": 5721.010901883053,
+      "known_to_model": true
+    },
+    {
+      "name": "Garudachar Palya",
+      "listings": 11,
+      "median_price_per_sqft": 4590.909090909091,
+      "known_to_model": false
+    },
+    {
+      "name": "Gollarapalya Hosahalli",
+      "listings": 11,
+      "median_price_per_sqft": 4403.409090909091,
+      "known_to_model": true
+    },
+    {
+      "name": "Cunningham Road",
+      "listings": 11,
+      "median_price_per_sqft": 19479.24823805795,
+      "known_to_model": false
+    },
+    {
+      "name": "NRI Layout",
+      "listings": 11,
+      "median_price_per_sqft": 4792.332268370607,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari Stage V",
+      "listings": 11,
+      "median_price_per_sqft": 3456.038647342996,
+      "known_to_model": false
+    },
+    {
+      "name": "Poorna Pragna Layout",
+      "listings": 11,
+      "median_price_per_sqft": 3999.322033898305,
+      "known_to_model": true
+    },
+    {
+      "name": "Doddaballapur",
+      "listings": 11,
+      "median_price_per_sqft": 7492.354740061162,
+      "known_to_model": false
+    },
+    {
+      "name": "Kadubeesanahalli",
+      "listings": 11,
+      "median_price_per_sqft": 5266.853932584269,
+      "known_to_model": true
+    },
+    {
+      "name": "LB Shastri Nagar",
+      "listings": 10,
+      "median_price_per_sqft": 5093.243243243243,
+      "known_to_model": false
+    },
+    {
+      "name": "Pattandur Agrahara",
+      "listings": 10,
+      "median_price_per_sqft": 4897.75461106656,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Block Jayanagar",
+      "listings": 10,
+      "median_price_per_sqft": 12258.569500674763,
+      "known_to_model": false
+    },
+    {
+      "name": "Narayanapura",
+      "listings": 10,
+      "median_price_per_sqft": 5725.7627898272785,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodigehaali",
+      "listings": 10,
+      "median_price_per_sqft": 4916.803991577405,
+      "known_to_model": false
+    },
+    {
+      "name": "Yelenahalli",
+      "listings": 10,
+      "median_price_per_sqft": 3817.8125,
+      "known_to_model": false
+    },
+    {
+      "name": "Sector 7 HSR Layout",
+      "listings": 10,
+      "median_price_per_sqft": 8500.214961306965,
+      "known_to_model": false
+    },
+    {
+      "name": "Mico Layout",
+      "listings": 10,
+      "median_price_per_sqft": 3621.527777777778,
+      "known_to_model": false
+    },
+    {
+      "name": "Kammanahalli",
+      "listings": 10,
+      "median_price_per_sqft": 6708.333333333334,
+      "known_to_model": true
+    },
+    {
+      "name": "Nehru Nagar",
+      "listings": 10,
+      "median_price_per_sqft": 4937.436027884272,
+      "known_to_model": false
+    },
+    {
+      "name": "Jalahalli East",
+      "listings": 10,
+      "median_price_per_sqft": 4997.334348819497,
+      "known_to_model": false
+    },
+    {
+      "name": "Cox Town",
+      "listings": 10,
+      "median_price_per_sqft": 7597.46835443038,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagappa Reddy Layout",
+      "listings": 10,
+      "median_price_per_sqft": 4357.978977544195,
+      "known_to_model": false
+    },
+    {
+      "name": "Laggere",
+      "listings": 10,
+      "median_price_per_sqft": 6995.967741935484,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Block Koramangala",
+      "listings": 10,
+      "median_price_per_sqft": 9468.08510638298,
+      "known_to_model": false
+    },
+    {
+      "name": "Gunjur Palya",
+      "listings": 10,
+      "median_price_per_sqft": 3654.7619047619046,
+      "known_to_model": false
+    },
+    {
+      "name": "Shivaji Nagar",
+      "listings": 10,
+      "median_price_per_sqft": 7525.861491141182,
+      "known_to_model": false
+    },
+    {
+      "name": "Ganga Nagar",
+      "listings": 9,
+      "median_price_per_sqft": 6333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Shampura",
+      "listings": 9,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Giri Nagar",
+      "listings": 9,
+      "median_price_per_sqft": 16666.666666666668,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkabanavar",
+      "listings": 9,
+      "median_price_per_sqft": 3561.3870665417057,
+      "known_to_model": false
+    },
+    {
+      "name": "Vasanthapura",
+      "listings": 9,
+      "median_price_per_sqft": 3913.894324853229,
+      "known_to_model": false
+    },
+    {
+      "name": "Tindlu",
+      "listings": 9,
+      "median_price_per_sqft": 5133.0472103004295,
+      "known_to_model": false
+    },
+    {
+      "name": "B Narayanapura",
+      "listings": 9,
+      "median_price_per_sqft": 4803.921568627451,
+      "known_to_model": false
+    },
+    {
+      "name": "Kaverappa Layout",
+      "listings": 9,
+      "median_price_per_sqft": 5533.596837944664,
+      "known_to_model": false
+    },
+    {
+      "name": "Basapura",
+      "listings": 9,
+      "median_price_per_sqft": 4545.454545454545,
+      "known_to_model": false
+    },
+    {
+      "name": "Kalkere",
+      "listings": 9,
+      "median_price_per_sqft": 4707.933740191805,
+      "known_to_model": false
+    },
+    {
+      "name": "Gollahalli",
+      "listings": 9,
+      "median_price_per_sqft": 4372.3554301833565,
+      "known_to_model": false
+    },
+    {
+      "name": "Bommenahalli",
+      "listings": 9,
+      "median_price_per_sqft": 8083.832335329342,
+      "known_to_model": false
+    },
+    {
+      "name": "Chennammana Kere",
+      "listings": 9,
+      "median_price_per_sqft": 5100.436681222707,
+      "known_to_model": false
+    },
+    {
+      "name": "Jakkur Plantation",
+      "listings": 9,
+      "median_price_per_sqft": 6399.069226294358,
+      "known_to_model": false
+    },
+    {
+      "name": "Volagerekallahalli",
+      "listings": 9,
+      "median_price_per_sqft": 3185.5670103092784,
+      "known_to_model": false
+    },
+    {
+      "name": "Manayata Tech Park",
+      "listings": 8,
+      "median_price_per_sqft": 4324.675324675325,
+      "known_to_model": false
+    },
+    {
+      "name": "ISRO Layout",
+      "listings": 8,
+      "median_price_per_sqft": 5436.328938237335,
+      "known_to_model": false
+    },
+    {
+      "name": "Jalahalli West",
+      "listings": 8,
+      "median_price_per_sqft": 5145.245202558635,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagasandra",
+      "listings": 8,
+      "median_price_per_sqft": 5899.621212121212,
+      "known_to_model": false
+    },
+    {
+      "name": "Dodda Nekkundi Extension",
+      "listings": 8,
+      "median_price_per_sqft": 5988.765575486443,
+      "known_to_model": false
+    },
+    {
+      "name": "Dairy Circle",
+      "listings": 8,
+      "median_price_per_sqft": 11904.98144549429,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari Stage VI",
+      "listings": 8,
+      "median_price_per_sqft": 5014.952475080961,
+      "known_to_model": false
+    },
+    {
+      "name": "Sadashiva Nagar",
+      "listings": 8,
+      "median_price_per_sqft": 17415.580962509972,
+      "known_to_model": false
+    },
+    {
+      "name": "BEML Layout",
+      "listings": 8,
+      "median_price_per_sqft": 5316.282671217724,
+      "known_to_model": false
+    },
+    {
+      "name": "Gopalkrishna Nagar",
+      "listings": 8,
+      "median_price_per_sqft": 5955.165207006369,
+      "known_to_model": false
+    },
+    {
+      "name": "Roopena Agrahara",
+      "listings": 8,
+      "median_price_per_sqft": 5111.357229158277,
+      "known_to_model": false
+    },
+    {
+      "name": "Seetharampalya",
+      "listings": 8,
+      "median_price_per_sqft": 5202.342047930284,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Phase Judicial Layout",
+      "listings": 8,
+      "median_price_per_sqft": 4330.127569568378,
+      "known_to_model": false
+    },
+    {
+      "name": "Sarjapur Road,",
+      "listings": 8,
+      "median_price_per_sqft": 5961.21123410484,
+      "known_to_model": false
+    },
+    {
+      "name": "Banjara Layout",
+      "listings": 8,
+      "median_price_per_sqft": 6002.380952380952,
+      "known_to_model": false
+    },
+    {
+      "name": "Nallurhalli",
+      "listings": 8,
+      "median_price_per_sqft": 5505.92885375494,
+      "known_to_model": false
+    },
+    {
+      "name": "Shikaripalya",
+      "listings": 8,
+      "median_price_per_sqft": 3900.3132505666244,
+      "known_to_model": false
+    },
+    {
+      "name": "Dodsworth Layout",
+      "listings": 8,
+      "median_price_per_sqft": 6073.22088898951,
+      "known_to_model": false
+    },
+    {
+      "name": "Reliaable Tranquil Layout",
+      "listings": 8,
+      "median_price_per_sqft": 5039.787798408488,
+      "known_to_model": false
+    },
+    {
+      "name": "Green View Layout",
+      "listings": 7,
+      "median_price_per_sqft": 4059.4059405940593,
+      "known_to_model": false
+    },
+    {
+      "name": "Peenya",
+      "listings": 7,
+      "median_price_per_sqft": 5209.9533437014,
+      "known_to_model": false
+    },
+    {
+      "name": "Vishveshwarya Layout",
+      "listings": 7,
+      "median_price_per_sqft": 4380.952380952381,
+      "known_to_model": false
+    },
+    {
+      "name": "Keshava Nagar",
+      "listings": 7,
+      "median_price_per_sqft": 8239.947264337508,
+      "known_to_model": false
+    },
+    {
+      "name": "Ashwath Nagar",
+      "listings": 7,
+      "median_price_per_sqft": 5327.868852459016,
+      "known_to_model": false
+    },
+    {
+      "name": "Maruthi Sevanagar",
+      "listings": 7,
+      "median_price_per_sqft": 5980.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Hoodi Circle,",
+      "listings": 7,
+      "median_price_per_sqft": 4849.600982197668,
+      "known_to_model": false
+    },
+    {
+      "name": "Huskur",
+      "listings": 7,
+      "median_price_per_sqft": 2887.7862595419847,
+      "known_to_model": false
+    },
+    {
+      "name": "Ambedkar Colony",
+      "listings": 7,
+      "median_price_per_sqft": 9706.083390293916,
+      "known_to_model": false
+    },
+    {
+      "name": "Parappana Agrahara",
+      "listings": 7,
+      "median_price_per_sqft": 3852.5963149078725,
+      "known_to_model": false
+    },
+    {
+      "name": "Vishwapriya Layout",
+      "listings": 7,
+      "median_price_per_sqft": 3956.043956043956,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodbisanhalli",
+      "listings": 7,
+      "median_price_per_sqft": 5830.0395256917,
+      "known_to_model": false
+    },
+    {
+      "name": "Naganathapura",
+      "listings": 7,
+      "median_price_per_sqft": 4686.423156443831,
+      "known_to_model": false
+    },
+    {
+      "name": "Outer Ring Road East",
+      "listings": 7,
+      "median_price_per_sqft": 7011.686143572621,
+      "known_to_model": false
+    },
+    {
+      "name": "AGS Layout",
+      "listings": 7,
+      "median_price_per_sqft": 4500.46511627907,
+      "known_to_model": false
+    },
+    {
+      "name": "Ejipura",
+      "listings": 7,
+      "median_price_per_sqft": 6198.347107438017,
+      "known_to_model": false
+    },
+    {
+      "name": "Banagiri Nagar",
+      "listings": 7,
+      "median_price_per_sqft": 8000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddakallasandra",
+      "listings": 7,
+      "median_price_per_sqft": 3999.2982456140353,
+      "known_to_model": false
+    },
+    {
+      "name": "Thirumenahalli",
+      "listings": 7,
+      "median_price_per_sqft": 3495.6304619225966,
+      "known_to_model": false
+    },
+    {
+      "name": "Byrasandra",
+      "listings": 7,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanaka Nagar",
+      "listings": 7,
+      "median_price_per_sqft": 7035.317292809907,
+      "known_to_model": false
+    },
+    {
+      "name": "Nelamangala",
+      "listings": 7,
+      "median_price_per_sqft": 3653.846153846154,
+      "known_to_model": false
+    },
+    {
+      "name": "Channasandra Layout",
+      "listings": 7,
+      "median_price_per_sqft": 3583.061889250814,
+      "known_to_model": false
+    },
+    {
+      "name": "Doctors Layout",
+      "listings": 7,
+      "median_price_per_sqft": 4078.9473684210525,
+      "known_to_model": false
+    },
+    {
+      "name": "Austin Town",
+      "listings": 7,
+      "median_price_per_sqft": 4800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Hennur Gardens",
+      "listings": 7,
+      "median_price_per_sqft": 7718.120805369127,
+      "known_to_model": false
+    },
+    {
+      "name": "Devarabeesana Halli",
+      "listings": 7,
+      "median_price_per_sqft": 8514.285714285714,
+      "known_to_model": false
+    },
+    {
+      "name": "Akshayanagara East",
+      "listings": 7,
+      "median_price_per_sqft": 4425.938117182357,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagadevanahalli",
+      "listings": 7,
+      "median_price_per_sqft": 5241.935483870968,
+      "known_to_model": false
+    },
+    {
+      "name": "Canara Bank Colony",
+      "listings": 7,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddakammanahalli",
+      "listings": 7,
+      "median_price_per_sqft": 4400.28388928318,
+      "known_to_model": false
+    },
+    {
+      "name": "Devasthanagalu",
+      "listings": 6,
+      "median_price_per_sqft": 4442.655701456641,
+      "known_to_model": false
+    },
+    {
+      "name": "Shantiniketan Layout",
+      "listings": 6,
+      "median_price_per_sqft": 5226.1038054395995,
+      "known_to_model": false
+    },
+    {
+      "name": "Byatarayanapura",
+      "listings": 6,
+      "median_price_per_sqft": 6729.559748427673,
+      "known_to_model": false
+    },
+    {
+      "name": "Basavanapura",
+      "listings": 6,
+      "median_price_per_sqft": 4545.7893554906805,
+      "known_to_model": false
+    },
+    {
+      "name": "Tejaswini Nagar",
+      "listings": 6,
+      "median_price_per_sqft": 4576.023391812865,
+      "known_to_model": false
+    },
+    {
+      "name": "MS Pallya",
+      "listings": 6,
+      "median_price_per_sqft": 5113.790739702125,
+      "known_to_model": false
+    },
+    {
+      "name": "Meenakunte",
+      "listings": 6,
+      "median_price_per_sqft": 6245.750924661165,
+      "known_to_model": false
+    },
+    {
+      "name": "Shree Ananth Nagar Layout",
+      "listings": 6,
+      "median_price_per_sqft": 3672.5245653817083,
+      "known_to_model": false
+    },
+    {
+      "name": "Kundalahalli Colony",
+      "listings": 6,
+      "median_price_per_sqft": 5387.620192307692,
+      "known_to_model": false
+    },
+    {
+      "name": "Motappa Layout",
+      "listings": 6,
+      "median_price_per_sqft": 4470.1492389408595,
+      "known_to_model": false
+    },
+    {
+      "name": "Ashirvad Colony",
+      "listings": 6,
+      "median_price_per_sqft": 4848.115299334811,
+      "known_to_model": false
+    },
+    {
+      "name": "Samethanahalli",
+      "listings": 6,
+      "median_price_per_sqft": 4568.210262828536,
+      "known_to_model": false
+    },
+    {
+      "name": "Hoysalanagar",
+      "listings": 6,
+      "median_price_per_sqft": 4410.830401876133,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodigehalli",
+      "listings": 6,
+      "median_price_per_sqft": 6062.992125984252,
+      "known_to_model": false
+    },
+    {
+      "name": "Maragondanahalli",
+      "listings": 6,
+      "median_price_per_sqft": 4931.983757857636,
+      "known_to_model": false
+    },
+    {
+      "name": "Medahalli",
+      "listings": 6,
+      "median_price_per_sqft": 4300.571504518874,
+      "known_to_model": false
+    },
+    {
+      "name": "Ittamadu",
+      "listings": 6,
+      "median_price_per_sqft": 5181.261770244821,
+      "known_to_model": false
+    },
+    {
+      "name": "Sathya Sai Layout",
+      "listings": 6,
+      "median_price_per_sqft": 9346.878923104514,
+      "known_to_model": false
+    },
+    {
+      "name": "Singapura Village",
+      "listings": 6,
+      "median_price_per_sqft": 4405.476080602984,
+      "known_to_model": false
+    },
+    {
+      "name": "Sidedahalli",
+      "listings": 6,
+      "median_price_per_sqft": 3583.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Kattigenahalli",
+      "listings": 6,
+      "median_price_per_sqft": 4444.948883508206,
+      "known_to_model": false
+    },
+    {
+      "name": "Hessarghatta",
+      "listings": 6,
+      "median_price_per_sqft": 4687.382297551789,
+      "known_to_model": false
+    },
+    {
+      "name": "Suraksha Nagar",
+      "listings": 6,
+      "median_price_per_sqft": 4003.8092236398397,
+      "known_to_model": false
+    },
+    {
+      "name": "Bileshivale",
+      "listings": 6,
+      "median_price_per_sqft": 4606.481481481482,
+      "known_to_model": false
+    },
+    {
+      "name": "Abbaiah Reddy Layout",
+      "listings": 6,
+      "median_price_per_sqft": 3499.5454545454545,
+      "known_to_model": false
+    },
+    {
+      "name": "Badavala Nagar",
+      "listings": 6,
+      "median_price_per_sqft": 6328.647925033467,
+      "known_to_model": false
+    },
+    {
+      "name": "5th Block Hbr Layout",
+      "listings": 6,
+      "median_price_per_sqft": 4951.297880516118,
+      "known_to_model": false
+    },
+    {
+      "name": "Sector 1 HSR Layout",
+      "listings": 6,
+      "median_price_per_sqft": 6710.872118438308,
+      "known_to_model": false
+    },
+    {
+      "name": "Akshaya Vana",
+      "listings": 6,
+      "median_price_per_sqft": 3858.5069444444443,
+      "known_to_model": false
+    },
+    {
+      "name": "Mathikere",
+      "listings": 6,
+      "median_price_per_sqft": 6690.251572327044,
+      "known_to_model": false
+    },
+    {
+      "name": "Vishwanatha Nagenahalli",
+      "listings": 6,
+      "median_price_per_sqft": 5392.700745294538,
+      "known_to_model": false
+    },
+    {
+      "name": "Vignana Nagar",
+      "listings": 6,
+      "median_price_per_sqft": 4428.030303030303,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddanakundi Industrial Area 2",
+      "listings": 6,
+      "median_price_per_sqft": 4930.241327300151,
+      "known_to_model": false
+    },
+    {
+      "name": "Amblipura",
+      "listings": 6,
+      "median_price_per_sqft": 6647.179691124809,
+      "known_to_model": false
+    },
+    {
+      "name": "Shanti Nagar",
+      "listings": 6,
+      "median_price_per_sqft": 8000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Cholanayakanahalli",
+      "listings": 5,
+      "median_price_per_sqft": 6750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Vajarahalli",
+      "listings": 5,
+      "median_price_per_sqft": 5516.7597765363125,
+      "known_to_model": false
+    },
+    {
+      "name": "RMV Extension",
+      "listings": 5,
+      "median_price_per_sqft": 5214.7239263803685,
+      "known_to_model": false
+    },
+    {
+      "name": "Off Sarjapur Road,",
+      "listings": 5,
+      "median_price_per_sqft": 5007.704160246533,
+      "known_to_model": false
+    },
+    {
+      "name": "Silk Board",
+      "listings": 5,
+      "median_price_per_sqft": 4320.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kada Agrahara",
+      "listings": 5,
+      "median_price_per_sqft": 3743.3155080213905,
+      "known_to_model": false
+    },
+    {
+      "name": "Ramanjaneyanagar",
+      "listings": 5,
+      "median_price_per_sqft": 4350.40650406504,
+      "known_to_model": false
+    },
+    {
+      "name": "Venkatapura",
+      "listings": 5,
+      "median_price_per_sqft": 6118.881118881119,
+      "known_to_model": false
+    },
+    {
+      "name": "Srinivasa Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 6111.111111111111,
+      "known_to_model": false
+    },
+    {
+      "name": "Avalahalli",
+      "listings": 5,
+      "median_price_per_sqft": 5281.173594132029,
+      "known_to_model": false
+    },
+    {
+      "name": "Chelekare",
+      "listings": 5,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "HMT Layout",
+      "listings": 5,
+      "median_price_per_sqft": 5248.868778280543,
+      "known_to_model": false
+    },
+    {
+      "name": "ITI Layout",
+      "listings": 5,
+      "median_price_per_sqft": 5796.699174793698,
+      "known_to_model": false
+    },
+    {
+      "name": "Richmond Town",
+      "listings": 5,
+      "median_price_per_sqft": 9536.784741144415,
+      "known_to_model": false
+    },
+    {
+      "name": "Vasantha Vallabha Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 4888.888888888889,
+      "known_to_model": false
+    },
+    {
+      "name": "Kacharakanahalli",
+      "listings": 5,
+      "median_price_per_sqft": 4928.571428571428,
+      "known_to_model": false
+    },
+    {
+      "name": "VGP Layout",
+      "listings": 5,
+      "median_price_per_sqft": 4400.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Hiremath Layout",
+      "listings": 5,
+      "median_price_per_sqft": 4912.2807017543855,
+      "known_to_model": false
+    },
+    {
+      "name": "Kallumantapa",
+      "listings": 5,
+      "median_price_per_sqft": 5028.462998102466,
+      "known_to_model": false
+    },
+    {
+      "name": "Rustam Bagh Layout",
+      "listings": 5,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddanekundi",
+      "listings": 5,
+      "median_price_per_sqft": 5139.3728222996515,
+      "known_to_model": false
+    },
+    {
+      "name": "Bhuvaneshwari Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 5181.818181818182,
+      "known_to_model": false
+    },
+    {
+      "name": "Hongasandra",
+      "listings": 5,
+      "median_price_per_sqft": 4225.352112676056,
+      "known_to_model": false
+    },
+    {
+      "name": "Byagadadhenahalli",
+      "listings": 5,
+      "median_price_per_sqft": 3709.6774193548385,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Phase JP Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 5500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Amruthnagar",
+      "listings": 5,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Akshya Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 5416.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajiv Gandhi Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 5800.46403712297,
+      "known_to_model": false
+    },
+    {
+      "name": "4th T block Jayanagar",
+      "listings": 5,
+      "median_price_per_sqft": 7741.935483870968,
+      "known_to_model": false
+    },
+    {
+      "name": "Varanasi",
+      "listings": 5,
+      "median_price_per_sqft": 4950.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Virat Nagar",
+      "listings": 5,
+      "median_price_per_sqft": 4684.684684684685,
+      "known_to_model": false
+    },
+    {
+      "name": "Bellari Road",
+      "listings": 5,
+      "median_price_per_sqft": 4146.341463414634,
+      "known_to_model": false
+    },
+    {
+      "name": "Vijaya Bank Layout",
+      "listings": 5,
+      "median_price_per_sqft": 5295.95015576324,
+      "known_to_model": false
+    },
+    {
+      "name": "Mallathahalli",
+      "listings": 5,
+      "median_price_per_sqft": 4897.959183673469,
+      "known_to_model": false
+    },
+    {
+      "name": "Mahalakshmi Layout",
+      "listings": 5,
+      "median_price_per_sqft": 7995.735607675906,
+      "known_to_model": false
+    },
+    {
+      "name": "Bagalur",
+      "listings": 5,
+      "median_price_per_sqft": 5625.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagawara Junction",
+      "listings": 5,
+      "median_price_per_sqft": 7000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Maithri Layout",
+      "listings": 5,
+      "median_price_per_sqft": 3560.8308605341244,
+      "known_to_model": false
+    },
+    {
+      "name": "Kamakshipalya",
+      "listings": 5,
+      "median_price_per_sqft": 6521.739130434783,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkadunnasandra",
+      "listings": 5,
+      "median_price_per_sqft": 3722.2619899785254,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddabanahalli",
+      "listings": 5,
+      "median_price_per_sqft": 3750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Jakkasandra Extension",
+      "listings": 5,
+      "median_price_per_sqft": 6000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Stage-4 Bommanahalli",
+      "listings": 5,
+      "median_price_per_sqft": 3785.714285714286,
+      "known_to_model": false
+    },
+    {
+      "name": "Coconut Grove Layout",
+      "listings": 5,
+      "median_price_per_sqft": 4270.109235352532,
+      "known_to_model": false
+    },
+    {
+      "name": "Mysore Highway",
+      "listings": 4,
+      "median_price_per_sqft": 4235.221674876847,
+      "known_to_model": false
+    },
+    {
+      "name": "Langford Town",
+      "listings": 4,
+      "median_price_per_sqft": 8081.261733669968,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagondanahalli",
+      "listings": 4,
+      "median_price_per_sqft": 4005.875542781587,
+      "known_to_model": false
+    },
+    {
+      "name": "Tala Cauvery Layout",
+      "listings": 4,
+      "median_price_per_sqft": 6125.722010569006,
+      "known_to_model": false
+    },
+    {
+      "name": "KUDLU MAIN ROAD",
+      "listings": 4,
+      "median_price_per_sqft": 3825.136612021858,
+      "known_to_model": false
+    },
+    {
+      "name": "Silver Springs Layout",
+      "listings": 4,
+      "median_price_per_sqft": 4564.3375788596595,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodathi",
+      "listings": 4,
+      "median_price_per_sqft": 3112.9206764990604,
+      "known_to_model": false
+    },
+    {
+      "name": "Basavanna Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 5775.075987841945,
+      "known_to_model": false
+    },
+    {
+      "name": "Bagalur Main Road",
+      "listings": 4,
+      "median_price_per_sqft": 6928.092399403875,
+      "known_to_model": false
+    },
+    {
+      "name": "Suddaguntepalya",
+      "listings": 4,
+      "median_price_per_sqft": 3929.8245614035086,
+      "known_to_model": false
+    },
+    {
+      "name": "Udayapur Village",
+      "listings": 4,
+      "median_price_per_sqft": 4314.583333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Herohalli",
+      "listings": 4,
+      "median_price_per_sqft": 5138.888888888889,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Block Hrbr Layout",
+      "listings": 4,
+      "median_price_per_sqft": 7441.724941724942,
+      "known_to_model": false
+    },
+    {
+      "name": "JCR Layout",
+      "listings": 4,
+      "median_price_per_sqft": 3526.6437755698425,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddagubbi",
+      "listings": 4,
+      "median_price_per_sqft": 4918.340026773762,
+      "known_to_model": false
+    },
+    {
+      "name": "New Gurappana Palya",
+      "listings": 4,
+      "median_price_per_sqft": 5431.818181818182,
+      "known_to_model": false
+    },
+    {
+      "name": "Divya Unnathi Layout",
+      "listings": 4,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Sai Gardens",
+      "listings": 4,
+      "median_price_per_sqft": 4337.282740523593,
+      "known_to_model": false
+    },
+    {
+      "name": "Hanumanth Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 4498.977919036467,
+      "known_to_model": false
+    },
+    {
+      "name": "RWF West Colony",
+      "listings": 4,
+      "median_price_per_sqft": 4952.697967764541,
+      "known_to_model": false
+    },
+    {
+      "name": "Puttanahalli",
+      "listings": 4,
+      "median_price_per_sqft": 4657.736187668248,
+      "known_to_model": false
+    },
+    {
+      "name": "Vinayaka Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 4652.4473701362185,
+      "known_to_model": false
+    },
+    {
+      "name": "AMS Layout",
+      "listings": 4,
+      "median_price_per_sqft": 5757.575757575758,
+      "known_to_model": false
+    },
+    {
+      "name": "Belathur",
+      "listings": 4,
+      "median_price_per_sqft": 3922.7614490772385,
+      "known_to_model": false
+    },
+    {
+      "name": "Konanakunte Cross",
+      "listings": 4,
+      "median_price_per_sqft": 4977.693697763722,
+      "known_to_model": false
+    },
+    {
+      "name": "Maruthi Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 3768.235294117647,
+      "known_to_model": false
+    },
+    {
+      "name": "Marsur",
+      "listings": 4,
+      "median_price_per_sqft": 7777.777777777777,
+      "known_to_model": false
+    },
+    {
+      "name": "BSM Extension",
+      "listings": 4,
+      "median_price_per_sqft": 4215.2067585593595,
+      "known_to_model": false
+    },
+    {
+      "name": "Chinnapanahalli",
+      "listings": 4,
+      "median_price_per_sqft": 4052.621048419368,
+      "known_to_model": false
+    },
+    {
+      "name": "Lingarajapuram",
+      "listings": 4,
+      "median_price_per_sqft": 5619.967793880837,
+      "known_to_model": false
+    },
+    {
+      "name": "Laxmi Sagar Layout",
+      "listings": 4,
+      "median_price_per_sqft": 7439.940840228644,
+      "known_to_model": false
+    },
+    {
+      "name": "Govindpura",
+      "listings": 4,
+      "median_price_per_sqft": 4685.840086253864,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddabommasandra",
+      "listings": 4,
+      "median_price_per_sqft": 4559.651817716334,
+      "known_to_model": false
+    },
+    {
+      "name": "Basaveshwara Nagar Yelahanka",
+      "listings": 4,
+      "median_price_per_sqft": 4583.995939102399,
+      "known_to_model": false
+    },
+    {
+      "name": "Yemlur",
+      "listings": 4,
+      "median_price_per_sqft": 4979.338842975207,
+      "known_to_model": false
+    },
+    {
+      "name": "Doopanahalli",
+      "listings": 4,
+      "median_price_per_sqft": 8153.565505804312,
+      "known_to_model": false
+    },
+    {
+      "name": "Alfa Garden Layout",
+      "listings": 4,
+      "median_price_per_sqft": 3759.5238095238096,
+      "known_to_model": false
+    },
+    {
+      "name": "Sunkadakatte",
+      "listings": 4,
+      "median_price_per_sqft": 4833.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Vishwapriya Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 5341.789992952784,
+      "known_to_model": false
+    },
+    {
+      "name": "Dollars Colony",
+      "listings": 4,
+      "median_price_per_sqft": 7962.625341841385,
+      "known_to_model": false
+    },
+    {
+      "name": "Cambridge Layout",
+      "listings": 4,
+      "median_price_per_sqft": 10161.016444232602,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddakannelli",
+      "listings": 4,
+      "median_price_per_sqft": 4714.344770566349,
+      "known_to_model": false
+    },
+    {
+      "name": "Victoria Layout",
+      "listings": 4,
+      "median_price_per_sqft": 9961.538461538461,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Stage Indira Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 5371.580547112462,
+      "known_to_model": false
+    },
+    {
+      "name": "Tata Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 4560.72695035461,
+      "known_to_model": false
+    },
+    {
+      "name": "Raghuvanahalli",
+      "listings": 4,
+      "median_price_per_sqft": 3951.3888888888887,
+      "known_to_model": false
+    },
+    {
+      "name": "Wilson Garden",
+      "listings": 4,
+      "median_price_per_sqft": 8700.636599050496,
+      "known_to_model": false
+    },
+    {
+      "name": "Siddapura",
+      "listings": 4,
+      "median_price_per_sqft": 7562.67851475722,
+      "known_to_model": false
+    },
+    {
+      "name": "Madiwala",
+      "listings": 4,
+      "median_price_per_sqft": 3300.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Munivenkatppa Layout",
+      "listings": 4,
+      "median_price_per_sqft": 9404.533565823887,
+      "known_to_model": false
+    },
+    {
+      "name": "Kumarapalli",
+      "listings": 4,
+      "median_price_per_sqft": 4305.10752688172,
+      "known_to_model": false
+    },
+    {
+      "name": "Raja Rajeshwari Nagar 5th Stage",
+      "listings": 4,
+      "median_price_per_sqft": 5056.996855345911,
+      "known_to_model": false
+    },
+    {
+      "name": "OLd Gurappanapalya",
+      "listings": 4,
+      "median_price_per_sqft": 7990.731204943357,
+      "known_to_model": false
+    },
+    {
+      "name": "Pragathi Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 4006.1396440582957,
+      "known_to_model": false
+    },
+    {
+      "name": "Lake City",
+      "listings": 4,
+      "median_price_per_sqft": 3887.1794871794873,
+      "known_to_model": false
+    },
+    {
+      "name": "Richards Town",
+      "listings": 4,
+      "median_price_per_sqft": 9252.199413489736,
+      "known_to_model": false
+    },
+    {
+      "name": "Attur Layout",
+      "listings": 4,
+      "median_price_per_sqft": 4583.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Brooke Bond First Cross",
+      "listings": 4,
+      "median_price_per_sqft": 5407.79984277267,
+      "known_to_model": false
+    },
+    {
+      "name": "Glass Factory Layout",
+      "listings": 4,
+      "median_price_per_sqft": 4190.69704913625,
+      "known_to_model": false
+    },
+    {
+      "name": "Vaishnavi Layout",
+      "listings": 4,
+      "median_price_per_sqft": 8750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "tc.palya",
+      "listings": 4,
+      "median_price_per_sqft": 5535.714285714286,
+      "known_to_model": false
+    },
+    {
+      "name": "Nayandanahalli",
+      "listings": 4,
+      "median_price_per_sqft": 5310.396691107351,
+      "known_to_model": false
+    },
+    {
+      "name": "Carmelaram",
+      "listings": 4,
+      "median_price_per_sqft": 5447.5481204294765,
+      "known_to_model": false
+    },
+    {
+      "name": "Devi Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 5036.347517730496,
+      "known_to_model": false
+    },
+    {
+      "name": "Judicial Layout, Kanakapura Road,",
+      "listings": 4,
+      "median_price_per_sqft": 4870.629370629371,
+      "known_to_model": false
+    },
+    {
+      "name": "Thyagaraja Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 6894.2307692307695,
+      "known_to_model": false
+    },
+    {
+      "name": "Chennappa Layout",
+      "listings": 4,
+      "median_price_per_sqft": 4205.2216150576805,
+      "known_to_model": false
+    },
+    {
+      "name": "Lavakusha Nagar",
+      "listings": 4,
+      "median_price_per_sqft": 4616.415936556063,
+      "known_to_model": false
+    },
+    {
+      "name": "Kadabagere",
+      "listings": 4,
+      "median_price_per_sqft": 3899.5726495726494,
+      "known_to_model": false
+    },
+    {
+      "name": "Harsha Layout",
+      "listings": 4,
+      "median_price_per_sqft": 3822.222222222222,
+      "known_to_model": false
+    },
+    {
+      "name": "Varsova Layout",
+      "listings": 4,
+      "median_price_per_sqft": 6148.4375,
+      "known_to_model": false
+    },
+    {
+      "name": "Dodda Banaswadi",
+      "listings": 4,
+      "median_price_per_sqft": 4174.358974358975,
+      "known_to_model": false
+    },
+    {
+      "name": "Kammagondahalli",
+      "listings": 4,
+      "median_price_per_sqft": 4080.370384085687,
+      "known_to_model": false
+    },
+    {
+      "name": "Mangammanapalya",
+      "listings": 3,
+      "median_price_per_sqft": 4480.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Chandra Layout",
+      "listings": 3,
+      "median_price_per_sqft": 8125.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Sanjeevini Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 8407.871198568873,
+      "known_to_model": false
+    },
+    {
+      "name": "Jakkuru Layout",
+      "listings": 3,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Bank Of Baroda Colony",
+      "listings": 3,
+      "median_price_per_sqft": 3980.0995024875624,
+      "known_to_model": false
+    },
+    {
+      "name": "Anand Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 5188.679245283019,
+      "known_to_model": false
+    },
+    {
+      "name": "Coffee Board Layout",
+      "listings": 3,
+      "median_price_per_sqft": 5446.293494704993,
+      "known_to_model": false
+    },
+    {
+      "name": "T.C PALYA",
+      "listings": 3,
+      "median_price_per_sqft": 6097.5609756097565,
+      "known_to_model": false
+    },
+    {
+      "name": "Sanne Amanikere",
+      "listings": 3,
+      "median_price_per_sqft": 3206.7510548523205,
+      "known_to_model": false
+    },
+    {
+      "name": "Surabhi Layout",
+      "listings": 3,
+      "median_price_per_sqft": 6845.407872219053,
+      "known_to_model": false
+    },
+    {
+      "name": "Kashi Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 4166.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Gattahalli",
+      "listings": 3,
+      "median_price_per_sqft": 4750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Ashwini layout",
+      "listings": 3,
+      "median_price_per_sqft": 7194.244604316546,
+      "known_to_model": false
+    },
+    {
+      "name": "Poornapragna Housing Society Layout",
+      "listings": 3,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Bettahalsoor",
+      "listings": 3,
+      "median_price_per_sqft": 10996.884735202491,
+      "known_to_model": false
+    },
+    {
+      "name": "Anjappa Layout",
+      "listings": 3,
+      "median_price_per_sqft": 7418.39762611276,
+      "known_to_model": false
+    },
+    {
+      "name": "Sadaramangala",
+      "listings": 3,
+      "median_price_per_sqft": 3730.2725968436157,
+      "known_to_model": false
+    },
+    {
+      "name": "Narayana Nagar 1st Block",
+      "listings": 3,
+      "median_price_per_sqft": 4779.411764705882,
+      "known_to_model": false
+    },
+    {
+      "name": "KSRTC Layout",
+      "listings": 3,
+      "median_price_per_sqft": 5208.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Vadarpalya",
+      "listings": 3,
+      "median_price_per_sqft": 4857.142857142857,
+      "known_to_model": false
+    },
+    {
+      "name": "Ferrar Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 5847.457627118644,
+      "known_to_model": false
+    },
+    {
+      "name": "Basavanagara",
+      "listings": 3,
+      "median_price_per_sqft": 3333.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Alur",
+      "listings": 3,
+      "median_price_per_sqft": 3529.4117647058824,
+      "known_to_model": false
+    },
+    {
+      "name": "Basava Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 4982.20640569395,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Block Hrbr Layout",
+      "listings": 3,
+      "median_price_per_sqft": 6081.081081081081,
+      "known_to_model": false
+    },
+    {
+      "name": "Singena Agrahara",
+      "listings": 3,
+      "median_price_per_sqft": 7666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Makali",
+      "listings": 3,
+      "median_price_per_sqft": 3092.783505154639,
+      "known_to_model": false
+    },
+    {
+      "name": "Dooravani Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 6578.9473684210525,
+      "known_to_model": false
+    },
+    {
+      "name": "Devanahalli Int. Airport",
+      "listings": 3,
+      "median_price_per_sqft": 5797.101449275362,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikka Banaswadi",
+      "listings": 3,
+      "median_price_per_sqft": 5946.935041171088,
+      "known_to_model": false
+    },
+    {
+      "name": "Srirampura",
+      "listings": 3,
+      "median_price_per_sqft": 4751.461988304093,
+      "known_to_model": false
+    },
+    {
+      "name": "Immadihalli",
+      "listings": 3,
+      "median_price_per_sqft": 4067.7966101694915,
+      "known_to_model": false
+    },
+    {
+      "name": "Tavarekere",
+      "listings": 3,
+      "median_price_per_sqft": 3333.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "HOSUR MAIN ROAD",
+      "listings": 3,
+      "median_price_per_sqft": 3825.136612021858,
+      "known_to_model": false
+    },
+    {
+      "name": "Daadys Gaarden Layout",
+      "listings": 3,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Venkatadri Layout",
+      "listings": 3,
+      "median_price_per_sqft": 7058.823529411765,
+      "known_to_model": false
+    },
+    {
+      "name": "Vittal Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "P&T Layout",
+      "listings": 3,
+      "median_price_per_sqft": 3196.45732689211,
+      "known_to_model": false
+    },
+    {
+      "name": "Anantapura",
+      "listings": 3,
+      "median_price_per_sqft": 4812.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Belatur",
+      "listings": 3,
+      "median_price_per_sqft": 4603.174603174603,
+      "known_to_model": false
+    },
+    {
+      "name": "Harappanahalli",
+      "listings": 3,
+      "median_price_per_sqft": 3958.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Tasker Town",
+      "listings": 3,
+      "median_price_per_sqft": 6315.789473684211,
+      "known_to_model": false
+    },
+    {
+      "name": "Shettigere",
+      "listings": 3,
+      "median_price_per_sqft": 5303.030303030303,
+      "known_to_model": false
+    },
+    {
+      "name": "Tunganagara",
+      "listings": 3,
+      "median_price_per_sqft": 2800.103305785124,
+      "known_to_model": false
+    },
+    {
+      "name": "Ashwathnagar",
+      "listings": 3,
+      "median_price_per_sqft": 4594.017094017094,
+      "known_to_model": false
+    },
+    {
+      "name": "Arehalli",
+      "listings": 3,
+      "median_price_per_sqft": 4814.814814814815,
+      "known_to_model": false
+    },
+    {
+      "name": "Thanisandra Main Road,",
+      "listings": 3,
+      "median_price_per_sqft": 6406.448875689436,
+      "known_to_model": false
+    },
+    {
+      "name": "Jayanagar",
+      "listings": 3,
+      "median_price_per_sqft": 8974.358974358975,
+      "known_to_model": false
+    },
+    {
+      "name": "Bidadi",
+      "listings": 3,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Bhagyalakshmi Avenue",
+      "listings": 3,
+      "median_price_per_sqft": 4166.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Bikasipura",
+      "listings": 3,
+      "median_price_per_sqft": 4957.678355501814,
+      "known_to_model": false
+    },
+    {
+      "name": "Jeevan bima nagar",
+      "listings": 3,
+      "median_price_per_sqft": 4663.21243523316,
+      "known_to_model": false
+    },
+    {
+      "name": "Esther Enclave Layout",
+      "listings": 3,
+      "median_price_per_sqft": 6600.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Hagadur",
+      "listings": 3,
+      "median_price_per_sqft": 4373.848987108656,
+      "known_to_model": false
+    },
+    {
+      "name": "Pattanagere",
+      "listings": 3,
+      "median_price_per_sqft": 4117.64705882353,
+      "known_to_model": false
+    },
+    {
+      "name": "Kurubarahalli",
+      "listings": 3,
+      "median_price_per_sqft": 5833.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Bhuvaneswari Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 7708.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Nanjappa Layout",
+      "listings": 3,
+      "median_price_per_sqft": 5144.9953227315245,
+      "known_to_model": false
+    },
+    {
+      "name": "Tirumanahalli",
+      "listings": 3,
+      "median_price_per_sqft": 4365.079365079365,
+      "known_to_model": false
+    },
+    {
+      "name": "MCECHS layout",
+      "listings": 3,
+      "median_price_per_sqft": 4333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Geddalahalli",
+      "listings": 3,
+      "median_price_per_sqft": 3863.3818589025755,
+      "known_to_model": false
+    },
+    {
+      "name": "Nyanappana Halli",
+      "listings": 3,
+      "median_price_per_sqft": 4298.245614035088,
+      "known_to_model": false
+    },
+    {
+      "name": "KR Garden",
+      "listings": 3,
+      "median_price_per_sqft": 6190.476190476191,
+      "known_to_model": false
+    },
+    {
+      "name": "Vinayak Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 5177.304964539007,
+      "known_to_model": false
+    },
+    {
+      "name": "Crimson Layout",
+      "listings": 3,
+      "median_price_per_sqft": 4800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kamala Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 6142.857142857143,
+      "known_to_model": false
+    },
+    {
+      "name": "Kenchenhalli",
+      "listings": 3,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Kachanayakanahalli",
+      "listings": 3,
+      "median_price_per_sqft": 4111.24546553809,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagaraja Garden",
+      "listings": 3,
+      "median_price_per_sqft": 5500.000000000001,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkathoguru",
+      "listings": 3,
+      "median_price_per_sqft": 4019.1387559808613,
+      "known_to_model": false
+    },
+    {
+      "name": "Bagalakunte",
+      "listings": 3,
+      "median_price_per_sqft": 3809.5238095238096,
+      "known_to_model": false
+    },
+    {
+      "name": "New Thippasandra",
+      "listings": 3,
+      "median_price_per_sqft": 6333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Jinkethimmanahalli",
+      "listings": 3,
+      "median_price_per_sqft": 7083.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Vimanapura",
+      "listings": 3,
+      "median_price_per_sqft": 3686.274509803922,
+      "known_to_model": false
+    },
+    {
+      "name": "Venugopal Reddy Layout",
+      "listings": 3,
+      "median_price_per_sqft": 5501.6181229773465,
+      "known_to_model": false
+    },
+    {
+      "name": "Lakshmipura",
+      "listings": 3,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Manorayana Palya",
+      "listings": 3,
+      "median_price_per_sqft": 4687.5,
+      "known_to_model": false
+    },
+    {
+      "name": "4th Block Koramangala",
+      "listings": 3,
+      "median_price_per_sqft": 7643.81402679275,
+      "known_to_model": false
+    },
+    {
+      "name": "Singanayakanahalli",
+      "listings": 3,
+      "median_price_per_sqft": 5067.5675675675675,
+      "known_to_model": false
+    },
+    {
+      "name": "Kuvempu Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 5555.555555555556,
+      "known_to_model": false
+    },
+    {
+      "name": "Atmananda Colony",
+      "listings": 3,
+      "median_price_per_sqft": 4880.212954747116,
+      "known_to_model": false
+    },
+    {
+      "name": "Baba Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 4727.272727272727,
+      "known_to_model": false
+    },
+    {
+      "name": "Mahalakshmi Puram",
+      "listings": 3,
+      "median_price_per_sqft": 7228.915662650603,
+      "known_to_model": false
+    },
+    {
+      "name": "Bethel Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 3437.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Hennur Bande",
+      "listings": 3,
+      "median_price_per_sqft": 5833.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Marasandra",
+      "listings": 3,
+      "median_price_per_sqft": 4619.565217391304,
+      "known_to_model": false
+    },
+    {
+      "name": "Hegganahalli",
+      "listings": 3,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "BTM 4th Stage",
+      "listings": 3,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Sathya Layout",
+      "listings": 3,
+      "median_price_per_sqft": 6648.936170212766,
+      "known_to_model": false
+    },
+    {
+      "name": "Telecom Layout",
+      "listings": 3,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Virupakshapura",
+      "listings": 3,
+      "median_price_per_sqft": 5116.279069767442,
+      "known_to_model": false
+    },
+    {
+      "name": "Ramamurthy Nagar Extension",
+      "listings": 3,
+      "median_price_per_sqft": 3600.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Ankappa Layout",
+      "listings": 3,
+      "median_price_per_sqft": 4524.886877828054,
+      "known_to_model": false
+    },
+    {
+      "name": "Agrahara Dasarahalli",
+      "listings": 3,
+      "median_price_per_sqft": 8888.888888888889,
+      "known_to_model": false
+    },
+    {
+      "name": "Nagashetty Halli",
+      "listings": 3,
+      "median_price_per_sqft": 5333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Gulimangala",
+      "listings": 3,
+      "median_price_per_sqft": 3571.4285714285716,
+      "known_to_model": false
+    },
+    {
+      "name": "Byadarahalli",
+      "listings": 3,
+      "median_price_per_sqft": 9984.152139461174,
+      "known_to_model": false
+    },
+    {
+      "name": "Jayanti Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 5833.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Ayappa Nagar",
+      "listings": 3,
+      "median_price_per_sqft": 4045.3074433656957,
+      "known_to_model": false
+    },
+    {
+      "name": "T Dasarahalli",
+      "listings": 2,
+      "median_price_per_sqft": 9166.666666666668,
+      "known_to_model": false
+    },
+    {
+      "name": "Lakshmiamma Garden",
+      "listings": 2,
+      "median_price_per_sqft": 7750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Yarandahalli",
+      "listings": 2,
+      "median_price_per_sqft": 3753.1472359058566,
+      "known_to_model": false
+    },
+    {
+      "name": "Jai Bheema Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4434.7238521995805,
+      "known_to_model": false
+    },
+    {
+      "name": "Ngef Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5200.628190027483,
+      "known_to_model": false
+    },
+    {
+      "name": "Muthurayya Swamy Layout",
+      "listings": 2,
+      "median_price_per_sqft": 10412.359508326128,
+      "known_to_model": false
+    },
+    {
+      "name": "Mylasandra",
+      "listings": 2,
+      "median_price_per_sqft": 4324.324324324324,
+      "known_to_model": false
+    },
+    {
+      "name": "Dr Shivarama Karantha Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4416.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Kullappa Colony",
+      "listings": 2,
+      "median_price_per_sqft": 5026.134625191229,
+      "known_to_model": false
+    },
+    {
+      "name": "RMV 2nd Stage",
+      "listings": 2,
+      "median_price_per_sqft": 5500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Sunder Ram Shetty Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6185.897435897436,
+      "known_to_model": false
+    },
+    {
+      "name": "Muneshwara Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4066.604127579737,
+      "known_to_model": false
+    },
+    {
+      "name": "Sampigehalli",
+      "listings": 2,
+      "median_price_per_sqft": 4897.194304857621,
+      "known_to_model": false
+    },
+    {
+      "name": "Defence Colony",
+      "listings": 2,
+      "median_price_per_sqft": 10913.043478260868,
+      "known_to_model": false
+    },
+    {
+      "name": "NS Palya",
+      "listings": 2,
+      "median_price_per_sqft": 7083.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Omkar Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4927.777777777777,
+      "known_to_model": false
+    },
+    {
+      "name": "VHBCS Layout",
+      "listings": 2,
+      "median_price_per_sqft": 8130.081300813008,
+      "known_to_model": false
+    },
+    {
+      "name": "Sneha Colony",
+      "listings": 2,
+      "median_price_per_sqft": 7023.809523809525,
+      "known_to_model": false
+    },
+    {
+      "name": "Sector 6 HSR Layout",
+      "listings": 2,
+      "median_price_per_sqft": 8833.333333333332,
+      "known_to_model": false
+    },
+    {
+      "name": "Teachers Colony",
+      "listings": 2,
+      "median_price_per_sqft": 6851.851851851852,
+      "known_to_model": false
+    },
+    {
+      "name": "Green Garden Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4097.554492291334,
+      "known_to_model": false
+    },
+    {
+      "name": "V.V Puram",
+      "listings": 2,
+      "median_price_per_sqft": 9063.133528733251,
+      "known_to_model": false
+    },
+    {
+      "name": "manyata park",
+      "listings": 2,
+      "median_price_per_sqft": 4727.418875044621,
+      "known_to_model": false
+    },
+    {
+      "name": "Shirdi Sai Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6117.9885057471265,
+      "known_to_model": false
+    },
+    {
+      "name": "Bendiganahalli",
+      "listings": 2,
+      "median_price_per_sqft": 7083.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Hosakerehalli Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5262.9629629629635,
+      "known_to_model": false
+    },
+    {
+      "name": "Dwarka Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6593.75,
+      "known_to_model": false
+    },
+    {
+      "name": "Hallehalli",
+      "listings": 2,
+      "median_price_per_sqft": 4742.630385487529,
+      "known_to_model": false
+    },
+    {
+      "name": "Raghavendra Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4110.8093158406045,
+      "known_to_model": false
+    },
+    {
+      "name": "KR Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4057.644110275689,
+      "known_to_model": false
+    },
+    {
+      "name": "Kempapura",
+      "listings": 2,
+      "median_price_per_sqft": 5226.342129208371,
+      "known_to_model": false
+    },
+    {
+      "name": "Kariyammana Agrahara",
+      "listings": 2,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Canara Bank Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5053.879310344828,
+      "known_to_model": false
+    },
+    {
+      "name": "Dodda Kempaiah Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4560.498768472906,
+      "known_to_model": false
+    },
+    {
+      "name": "Chokkanahalli",
+      "listings": 2,
+      "median_price_per_sqft": 3890.3437096218167,
+      "known_to_model": false
+    },
+    {
+      "name": "Classic Paradise Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6837.518542063997,
+      "known_to_model": false
+    },
+    {
+      "name": "Vibuthipura",
+      "listings": 2,
+      "median_price_per_sqft": 5759.404604738209,
+      "known_to_model": false
+    },
+    {
+      "name": "ECC Road, Whitefield,",
+      "listings": 2,
+      "median_price_per_sqft": 5911.744909978126,
+      "known_to_model": false
+    },
+    {
+      "name": "Varthur Road,",
+      "listings": 2,
+      "median_price_per_sqft": 4788.460178659816,
+      "known_to_model": false
+    },
+    {
+      "name": "Green Woods Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4947.346600331675,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkasandra",
+      "listings": 2,
+      "median_price_per_sqft": 6295.950155763239,
+      "known_to_model": false
+    },
+    {
+      "name": "Manjunatha Layout",
+      "listings": 2,
+      "median_price_per_sqft": 7516.025641025641,
+      "known_to_model": false
+    },
+    {
+      "name": "Mahaganapathy Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4964.5390070921985,
+      "known_to_model": false
+    },
+    {
+      "name": "Jnanabharathi Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5231.060606060606,
+      "known_to_model": false
+    },
+    {
+      "name": "Jaya Mahal layout",
+      "listings": 2,
+      "median_price_per_sqft": 9796.988006957796,
+      "known_to_model": false
+    },
+    {
+      "name": "Vijinapura",
+      "listings": 2,
+      "median_price_per_sqft": 5539.059091120085,
+      "known_to_model": false
+    },
+    {
+      "name": "Veerannapalya",
+      "listings": 2,
+      "median_price_per_sqft": 4283.74363327674,
+      "known_to_model": false
+    },
+    {
+      "name": "Kumara Park",
+      "listings": 2,
+      "median_price_per_sqft": 8300.0,
+      "known_to_model": false
+    },
+    {
+      "name": "BEL Road",
+      "listings": 2,
+      "median_price_per_sqft": 9404.761904761905,
+      "known_to_model": false
+    },
+    {
+      "name": "Remco Bhel Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5559.176922702729,
+      "known_to_model": false
+    },
+    {
+      "name": "Panduranga Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4736.726874657909,
+      "known_to_model": false
+    },
+    {
+      "name": "Sri Venkateshpura Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4036.898529045126,
+      "known_to_model": false
+    },
+    {
+      "name": "Kaveri Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 5745.6140350877195,
+      "known_to_model": false
+    },
+    {
+      "name": "Hoodi Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6166.091954022989,
+      "known_to_model": false
+    },
+    {
+      "name": "Upkar Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6233.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Block HRBR Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4419.130434782609,
+      "known_to_model": false
+    },
+    {
+      "name": "Nandini Layout",
+      "listings": 2,
+      "median_price_per_sqft": 7500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "B Channasandra",
+      "listings": 2,
+      "median_price_per_sqft": 5121.794871794872,
+      "known_to_model": false
+    },
+    {
+      "name": "SRINIVASAPURA",
+      "listings": 2,
+      "median_price_per_sqft": 4500.163934426229,
+      "known_to_model": false
+    },
+    {
+      "name": "Friends Colony",
+      "listings": 2,
+      "median_price_per_sqft": 5386.473429951691,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddabidrakallu",
+      "listings": 2,
+      "median_price_per_sqft": 4916.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Sri Balaji Krupa Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6885.416666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Dinnur",
+      "listings": 2,
+      "median_price_per_sqft": 5807.486631016043,
+      "known_to_model": false
+    },
+    {
+      "name": "Balaji Gardens Layout",
+      "listings": 2,
+      "median_price_per_sqft": 3994.1758210074095,
+      "known_to_model": false
+    },
+    {
+      "name": "HAL 2nd Stage",
+      "listings": 2,
+      "median_price_per_sqft": 9411.959624796084,
+      "known_to_model": false
+    },
+    {
+      "name": "Mathikere Extension",
+      "listings": 2,
+      "median_price_per_sqft": 8166.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Adityanagar",
+      "listings": 2,
+      "median_price_per_sqft": 3253.968253968254,
+      "known_to_model": false
+    },
+    {
+      "name": "Shanthi Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6346.55070754717,
+      "known_to_model": false
+    },
+    {
+      "name": "Soundarya Layout",
+      "listings": 2,
+      "median_price_per_sqft": 3166.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Amarjyothi Colony",
+      "listings": 2,
+      "median_price_per_sqft": 3978.1952364978197,
+      "known_to_model": false
+    },
+    {
+      "name": "Dollars Layout",
+      "listings": 2,
+      "median_price_per_sqft": 7492.525991700504,
+      "known_to_model": false
+    },
+    {
+      "name": "Chennammanakere Achukattu",
+      "listings": 2,
+      "median_price_per_sqft": 5525.210084033613,
+      "known_to_model": false
+    },
+    {
+      "name": "Green Domain Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6977.306547619048,
+      "known_to_model": false
+    },
+    {
+      "name": "Cleveland Town",
+      "listings": 2,
+      "median_price_per_sqft": 7881.717729784028,
+      "known_to_model": false
+    },
+    {
+      "name": "Jyothi Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4132.516510253737,
+      "known_to_model": false
+    },
+    {
+      "name": "Mariyannapalya",
+      "listings": 2,
+      "median_price_per_sqft": 4600.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Palace Road",
+      "listings": 2,
+      "median_price_per_sqft": 8838.042588042588,
+      "known_to_model": false
+    },
+    {
+      "name": "Challaghatta",
+      "listings": 2,
+      "median_price_per_sqft": 7143.825925405383,
+      "known_to_model": false
+    },
+    {
+      "name": "Gokula Extension",
+      "listings": 2,
+      "median_price_per_sqft": 6494.169096209913,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajankunte",
+      "listings": 2,
+      "median_price_per_sqft": 6359.669861866407,
+      "known_to_model": false
+    },
+    {
+      "name": "MLA Layout",
+      "listings": 2,
+      "median_price_per_sqft": 3776.141384388807,
+      "known_to_model": false
+    },
+    {
+      "name": "Kyalasanahalli",
+      "listings": 2,
+      "median_price_per_sqft": 8708.333333333332,
+      "known_to_model": false
+    },
+    {
+      "name": "Thippasandra",
+      "listings": 2,
+      "median_price_per_sqft": 4580.419580419581,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajarajeshwari Nagara",
+      "listings": 2,
+      "median_price_per_sqft": 3725.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Celebrity Paradise Layout",
+      "listings": 2,
+      "median_price_per_sqft": 3568.2672590567327,
+      "known_to_model": false
+    },
+    {
+      "name": "Marenahalli",
+      "listings": 2,
+      "median_price_per_sqft": 8217.636920720031,
+      "known_to_model": false
+    },
+    {
+      "name": "Nanjappa Garden",
+      "listings": 2,
+      "median_price_per_sqft": 6924.304605563156,
+      "known_to_model": false
+    },
+    {
+      "name": "JP Nagar 8th Phase,",
+      "listings": 2,
+      "median_price_per_sqft": 4712.628170534269,
+      "known_to_model": false
+    },
+    {
+      "name": "Akshayanagara West",
+      "listings": 2,
+      "median_price_per_sqft": 5149.201024101703,
+      "known_to_model": false
+    },
+    {
+      "name": "Anand nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6026.119402985074,
+      "known_to_model": false
+    },
+    {
+      "name": "Sarvabhouma Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 4475.098814229249,
+      "known_to_model": false
+    },
+    {
+      "name": "Sampangi Rama Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 9091.8284789644,
+      "known_to_model": false
+    },
+    {
+      "name": "Ramesh Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 5654.761904761905,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajarajeshwari nagar",
+      "listings": 2,
+      "median_price_per_sqft": 3725.0,
+      "known_to_model": false
+    },
+    {
+      "name": "GD Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4567.359898833006,
+      "known_to_model": false
+    },
+    {
+      "name": "JP Nagar 7th Phase,",
+      "listings": 2,
+      "median_price_per_sqft": 6311.203679597327,
+      "known_to_model": false
+    },
+    {
+      "name": "J C Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6631.147540983607,
+      "known_to_model": false
+    },
+    {
+      "name": "Bidrahalli",
+      "listings": 2,
+      "median_price_per_sqft": 4916.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "BCC Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6164.021164021164,
+      "known_to_model": false
+    },
+    {
+      "name": "Gopalapura",
+      "listings": 2,
+      "median_price_per_sqft": 10468.814403465414,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkakannalli",
+      "listings": 2,
+      "median_price_per_sqft": 6041.417182333886,
+      "known_to_model": false
+    },
+    {
+      "name": "Nandi Hills",
+      "listings": 2,
+      "median_price_per_sqft": 6025.0,
+      "known_to_model": false
+    },
+    {
+      "name": "6th block Koramangala",
+      "listings": 2,
+      "median_price_per_sqft": 8013.55848485784,
+      "known_to_model": false
+    },
+    {
+      "name": "Whitefield,",
+      "listings": 2,
+      "median_price_per_sqft": 4437.0729556975975,
+      "known_to_model": false
+    },
+    {
+      "name": "Kempegowda Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 5886.003125266929,
+      "known_to_model": false
+    },
+    {
+      "name": "Vaderahalli",
+      "listings": 2,
+      "median_price_per_sqft": 6987.577639751553,
+      "known_to_model": false
+    },
+    {
+      "name": "Kengeri Hobli",
+      "listings": 2,
+      "median_price_per_sqft": 4522.37201639476,
+      "known_to_model": false
+    },
+    {
+      "name": "Udaya Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 5668.367346938776,
+      "known_to_model": false
+    },
+    {
+      "name": "Thomas Town",
+      "listings": 2,
+      "median_price_per_sqft": 4667.692307692308,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Phase JP Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6381.720430107527,
+      "known_to_model": false
+    },
+    {
+      "name": "4th Phase JP Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 3577.0162686050535,
+      "known_to_model": false
+    },
+    {
+      "name": "Lottegolla Halli",
+      "listings": 2,
+      "median_price_per_sqft": 4507.692307692308,
+      "known_to_model": false
+    },
+    {
+      "name": "Lal Bahadur Shastri Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6657.904984423676,
+      "known_to_model": false
+    },
+    {
+      "name": "Kirloskar Layout",
+      "listings": 2,
+      "median_price_per_sqft": 3104.166666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Dollar Scheme Colony",
+      "listings": 2,
+      "median_price_per_sqft": 8826.154587662575,
+      "known_to_model": false
+    },
+    {
+      "name": "Omarbagh Layout",
+      "listings": 2,
+      "median_price_per_sqft": 8864.903747345345,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodipalya",
+      "listings": 2,
+      "median_price_per_sqft": 5089.048378522063,
+      "known_to_model": false
+    },
+    {
+      "name": "Aishwarya Crystal Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4932.763532763533,
+      "known_to_model": false
+    },
+    {
+      "name": "BTM 1st Stage",
+      "listings": 2,
+      "median_price_per_sqft": 7898.1281497480195,
+      "known_to_model": false
+    },
+    {
+      "name": "Moodalapalya",
+      "listings": 2,
+      "median_price_per_sqft": 7333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Subash Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 5012.077294685991,
+      "known_to_model": false
+    },
+    {
+      "name": "Near International Airport",
+      "listings": 2,
+      "median_price_per_sqft": 5676.691729323308,
+      "known_to_model": false
+    },
+    {
+      "name": "Chamundi Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 7892.857142857143,
+      "known_to_model": false
+    },
+    {
+      "name": "Nobo Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 3806.179775280899,
+      "known_to_model": false
+    },
+    {
+      "name": "Srirampuram",
+      "listings": 2,
+      "median_price_per_sqft": 9419.191919191919,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Stage Arekere Mico Layout",
+      "listings": 2,
+      "median_price_per_sqft": 8805.688146380271,
+      "known_to_model": false
+    },
+    {
+      "name": "Veer Sandra",
+      "listings": 2,
+      "median_price_per_sqft": 6800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "RMV Extension Stage 2",
+      "listings": 2,
+      "median_price_per_sqft": 5444.563790428452,
+      "known_to_model": false
+    },
+    {
+      "name": "Hosapalya",
+      "listings": 2,
+      "median_price_per_sqft": 3712.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Brindavan Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 7166.940789473684,
+      "known_to_model": false
+    },
+    {
+      "name": "Dena Bank Colony",
+      "listings": 2,
+      "median_price_per_sqft": 5727.566825697667,
+      "known_to_model": false
+    },
+    {
+      "name": "Jnana Ganga Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 6444.013303769401,
+      "known_to_model": false
+    },
+    {
+      "name": "Kothnoor Dinne",
+      "listings": 2,
+      "median_price_per_sqft": 3185.6060606060605,
+      "known_to_model": false
+    },
+    {
+      "name": "Guddadahalli",
+      "listings": 2,
+      "median_price_per_sqft": 7939.422473320778,
+      "known_to_model": false
+    },
+    {
+      "name": "Gowdanapalya",
+      "listings": 2,
+      "median_price_per_sqft": 6583.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "RR Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6717.086834733893,
+      "known_to_model": false
+    },
+    {
+      "name": "Janatha Colony",
+      "listings": 2,
+      "median_price_per_sqft": 4606.715522142902,
+      "known_to_model": false
+    },
+    {
+      "name": "Veersandra",
+      "listings": 2,
+      "median_price_per_sqft": 4200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Tigalarpalya",
+      "listings": 2,
+      "median_price_per_sqft": 5536.623580101841,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Block Bel Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5661.538461538462,
+      "known_to_model": false
+    },
+    {
+      "name": "Kumbena Agrahara",
+      "listings": 2,
+      "median_price_per_sqft": 3668.64406779661,
+      "known_to_model": false
+    },
+    {
+      "name": "Hanumantha Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 7301.136363636364,
+      "known_to_model": false
+    },
+    {
+      "name": "Upadhyaya Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4715.960510078157,
+      "known_to_model": false
+    },
+    {
+      "name": "Vivek Nagar",
+      "listings": 2,
+      "median_price_per_sqft": 7166.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Pampa Extension",
+      "listings": 2,
+      "median_price_per_sqft": 5686.622999365678,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Stage Nagarbhavi",
+      "listings": 2,
+      "median_price_per_sqft": 5833.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Shetty Halli",
+      "listings": 2,
+      "median_price_per_sqft": 5437.5,
+      "known_to_model": false
+    },
+    {
+      "name": "BCMC Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5379.656683710738,
+      "known_to_model": false
+    },
+    {
+      "name": "Sri Sai Layout",
+      "listings": 2,
+      "median_price_per_sqft": 3524.0585774058577,
+      "known_to_model": false
+    },
+    {
+      "name": "Electronic city Phase 1,",
+      "listings": 2,
+      "median_price_per_sqft": 3393.9849624060153,
+      "known_to_model": false
+    },
+    {
+      "name": "Naidu Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5626.262626262626,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Block HBR Layout",
+      "listings": 2,
+      "median_price_per_sqft": 6130.952380952381,
+      "known_to_model": false
+    },
+    {
+      "name": "Anugrah Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4790.810465858328,
+      "known_to_model": false
+    },
+    {
+      "name": "RPC layout",
+      "listings": 2,
+      "median_price_per_sqft": 5882.575757575758,
+      "known_to_model": false
+    },
+    {
+      "name": "Weavers Colony",
+      "listings": 2,
+      "median_price_per_sqft": 3201.9704433497536,
+      "known_to_model": false
+    },
+    {
+      "name": "A Narayanapura",
+      "listings": 2,
+      "median_price_per_sqft": 5750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kithaganur",
+      "listings": 2,
+      "median_price_per_sqft": 5500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Konena Agrahara",
+      "listings": 2,
+      "median_price_per_sqft": 5151.162790697675,
+      "known_to_model": false
+    },
+    {
+      "name": "Raghavendra Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5511.018645198494,
+      "known_to_model": false
+    },
+    {
+      "name": "Shingapura",
+      "listings": 2,
+      "median_price_per_sqft": 4057.1049136786187,
+      "known_to_model": false
+    },
+    {
+      "name": "Phase 1 Kammasandra",
+      "listings": 2,
+      "median_price_per_sqft": 2548.0255457972003,
+      "known_to_model": false
+    },
+    {
+      "name": "KEB Colony",
+      "listings": 2,
+      "median_price_per_sqft": 4771.153846153847,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajasree Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5899.903236211159,
+      "known_to_model": false
+    },
+    {
+      "name": "Garebhavipalya",
+      "listings": 2,
+      "median_price_per_sqft": 5281.862745098039,
+      "known_to_model": false
+    },
+    {
+      "name": "Neelamangala",
+      "listings": 2,
+      "median_price_per_sqft": 5173.473774720551,
+      "known_to_model": false
+    },
+    {
+      "name": "Brindavan Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5167.272727272727,
+      "known_to_model": false
+    },
+    {
+      "name": "cooketown",
+      "listings": 2,
+      "median_price_per_sqft": 10333.333333333332,
+      "known_to_model": false
+    },
+    {
+      "name": "Ramanashree Enclave",
+      "listings": 2,
+      "median_price_per_sqft": 4638.850889192887,
+      "known_to_model": false
+    },
+    {
+      "name": "Gnana Bharathi",
+      "listings": 2,
+      "median_price_per_sqft": 4392.361111111111,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajapura",
+      "listings": 2,
+      "median_price_per_sqft": 4642.599859466018,
+      "known_to_model": false
+    },
+    {
+      "name": "Yeshwanthpur Industrial Suburb",
+      "listings": 2,
+      "median_price_per_sqft": 9371.861632880788,
+      "known_to_model": false
+    },
+    {
+      "name": "Shankarapuram",
+      "listings": 2,
+      "median_price_per_sqft": 10265.672720107714,
+      "known_to_model": false
+    },
+    {
+      "name": "Anwar Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4544.38752276867,
+      "known_to_model": false
+    },
+    {
+      "name": "Ullal Uppanagar",
+      "listings": 2,
+      "median_price_per_sqft": 4979.166666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Bhoopsandra",
+      "listings": 2,
+      "median_price_per_sqft": 7246.1712989222915,
+      "known_to_model": false
+    },
+    {
+      "name": "Govindapura",
+      "listings": 2,
+      "median_price_per_sqft": 5358.778625954199,
+      "known_to_model": false
+    },
+    {
+      "name": "Kamakya Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5886.363636363636,
+      "known_to_model": false
+    },
+    {
+      "name": "Byrathi Village",
+      "listings": 2,
+      "median_price_per_sqft": 5367.64705882353,
+      "known_to_model": false
+    },
+    {
+      "name": "Billamaranahalli",
+      "listings": 2,
+      "median_price_per_sqft": 5277.777777777777,
+      "known_to_model": false
+    },
+    {
+      "name": "Amam Enclave Layout",
+      "listings": 2,
+      "median_price_per_sqft": 5782.013314096235,
+      "known_to_model": false
+    },
+    {
+      "name": "Kadugondanahalli",
+      "listings": 2,
+      "median_price_per_sqft": 4687.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Annaiah Reddy Layout",
+      "listings": 2,
+      "median_price_per_sqft": 4269.59517657192,
+      "known_to_model": false
+    },
+    {
+      "name": "Ramakrishnappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10469.314079422382,
+      "known_to_model": false
+    },
+    {
+      "name": "Himagiri Meadows",
+      "listings": 1,
+      "median_price_per_sqft": 4142.692750287687,
+      "known_to_model": false
+    },
+    {
+      "name": "Adarsh Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3937.0078740157483,
+      "known_to_model": false
+    },
+    {
+      "name": "Govindaraja Nagar Ward",
+      "listings": 1,
+      "median_price_per_sqft": 5357.142857142857,
+      "known_to_model": false
+    },
+    {
+      "name": "Tharabanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 5460.750853242321,
+      "known_to_model": false
+    },
+    {
+      "name": "Kodanda Reddy Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6325.301204819277,
+      "known_to_model": false
+    },
+    {
+      "name": "CHIKKATIRUPATHI",
+      "listings": 1,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Lakshminarayanapura, Electronic City Phase 2",
+      "listings": 1,
+      "median_price_per_sqft": 3775.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Mukkutam Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6923.076923076923,
+      "known_to_model": false
+    },
+    {
+      "name": "Ncpr Industrial Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5642.023346303502,
+      "known_to_model": false
+    },
+    {
+      "name": "Geleyara Balaga Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3714.285714285714,
+      "known_to_model": false
+    },
+    {
+      "name": "Bull Temple Road",
+      "listings": 1,
+      "median_price_per_sqft": 10370.37037037037,
+      "known_to_model": false
+    },
+    {
+      "name": "Prashanth Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 8333.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari3rd stage bigbazar",
+      "listings": 1,
+      "median_price_per_sqft": 7094.211123723042,
+      "known_to_model": false
+    },
+    {
+      "name": "Amco Colony",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkabidarakallu",
+      "listings": 1,
+      "median_price_per_sqft": 9821.698398307646,
+      "known_to_model": false
+    },
+    {
+      "name": "1 Giri Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 7200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Patelappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5166.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Ring Road Nagarbhavi",
+      "listings": 1,
+      "median_price_per_sqft": 4895.833333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Bank Avenue",
+      "listings": 1,
+      "median_price_per_sqft": 4950.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Yemlur, Old Airport Road,",
+      "listings": 1,
+      "median_price_per_sqft": 7210.031347962383,
+      "known_to_model": false
+    },
+    {
+      "name": "K G Colony",
+      "listings": 1,
+      "median_price_per_sqft": 3125.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Marathalli bridge",
+      "listings": 1,
+      "median_price_per_sqft": 7772.020725388601,
+      "known_to_model": false
+    },
+    {
+      "name": "Papareddipalya",
+      "listings": 1,
+      "median_price_per_sqft": 7187.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Hosahalli",
+      "listings": 1,
+      "median_price_per_sqft": 5090.909090909091,
+      "known_to_model": false
+    },
+    {
+      "name": "near Ramanashree California resort",
+      "listings": 1,
+      "median_price_per_sqft": 4444.444444444444,
+      "known_to_model": false
+    },
+    {
+      "name": "Sulthangunta",
+      "listings": 1,
+      "median_price_per_sqft": 8333.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Prakruthi Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 4838.709677419355,
+      "known_to_model": false
+    },
+    {
+      "name": "P&T Colony",
+      "listings": 1,
+      "median_price_per_sqft": 4712.941176470588,
+      "known_to_model": false
+    },
+    {
+      "name": "Hennagara",
+      "listings": 1,
+      "median_price_per_sqft": 3402.187120291616,
+      "known_to_model": false
+    },
+    {
+      "name": "BAGUR",
+      "listings": 1,
+      "median_price_per_sqft": 2478.134110787172,
+      "known_to_model": false
+    },
+    {
+      "name": "sapthagiri Layout",
+      "listings": 1,
+      "median_price_per_sqft": 8846.153846153846,
+      "known_to_model": false
+    },
+    {
+      "name": "Devarabisanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 5925.925925925926,
+      "known_to_model": false
+    },
+    {
+      "name": "Mango Garden Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6853.070175438596,
+      "known_to_model": false
+    },
+    {
+      "name": "Bidere Agarahara, Behind Safal market",
+      "listings": 1,
+      "median_price_per_sqft": 3962.264150943396,
+      "known_to_model": false
+    },
+    {
+      "name": "Williams Town",
+      "listings": 1,
+      "median_price_per_sqft": 6533.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Iggalur",
+      "listings": 1,
+      "median_price_per_sqft": 3351.6483516483518,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkaballapur",
+      "listings": 1,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Byappanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 3103.448275862069,
+      "known_to_model": false
+    },
+    {
+      "name": "Defence Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10833.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Coconut Garden",
+      "listings": 1,
+      "median_price_per_sqft": 4444.444444444444,
+      "known_to_model": false
+    },
+    {
+      "name": "Rukmaiah Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Hennur Busstop",
+      "listings": 1,
+      "median_price_per_sqft": 5700.0,
+      "known_to_model": false
+    },
+    {
+      "name": "GB Palya",
+      "listings": 1,
+      "median_price_per_sqft": 4838.709677419355,
+      "known_to_model": false
+    },
+    {
+      "name": "Gaurava Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3709.6774193548385,
+      "known_to_model": false
+    },
+    {
+      "name": "Kengeri Satellite Town ( BDA SITE)",
+      "listings": 1,
+      "median_price_per_sqft": 10750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Srinagar",
+      "listings": 1,
+      "median_price_per_sqft": 8300.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Maruthi HBCS Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3160.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Devanahalli Road",
+      "listings": 1,
+      "median_price_per_sqft": 6005.221932114882,
+      "known_to_model": false
+    },
+    {
+      "name": "Bharath Housing Society Layout",
+      "listings": 1,
+      "median_price_per_sqft": 8333.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Lakshmi Layout",
+      "listings": 1,
+      "median_price_per_sqft": 8633.093525179856,
+      "known_to_model": false
+    },
+    {
+      "name": "KPC Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5123.966942148761,
+      "known_to_model": false
+    },
+    {
+      "name": "Nandi Durga Road",
+      "listings": 1,
+      "median_price_per_sqft": 10000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Malimakanapura",
+      "listings": 1,
+      "median_price_per_sqft": 5993.1506849315065,
+      "known_to_model": false
+    },
+    {
+      "name": "Garden Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Viswapriyanagar.begur Road.bommanahalli.",
+      "listings": 1,
+      "median_price_per_sqft": 3541.6666666666665,
+      "known_to_model": false
+    },
+    {
+      "name": "T K Reddy Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4641.089108910891,
+      "known_to_model": false
+    },
+    {
+      "name": "Pai layout , Mahadevapura",
+      "listings": 1,
+      "median_price_per_sqft": 7925.925925925926,
+      "known_to_model": false
+    },
+    {
+      "name": "frazertown",
+      "listings": 1,
+      "median_price_per_sqft": 10500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Andrahalli",
+      "listings": 1,
+      "median_price_per_sqft": 10681.818181818182,
+      "known_to_model": false
+    },
+    {
+      "name": "5th Stage BEML Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Chowdeshwari Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6400.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Lalbagh Road",
+      "listings": 1,
+      "median_price_per_sqft": 9986.394557823129,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Block HBR Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "NR Colony",
+      "listings": 1,
+      "median_price_per_sqft": 3749.9999999999995,
+      "known_to_model": false
+    },
+    {
+      "name": "Agara Village",
+      "listings": 1,
+      "median_price_per_sqft": 6233.766233766234,
+      "known_to_model": false
+    },
+    {
+      "name": "Kenchanehalli R R Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Maruthi Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4585.152838427947,
+      "known_to_model": false
+    },
+    {
+      "name": "Sree Narayana Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3681.8851251840942,
+      "known_to_model": false
+    },
+    {
+      "name": "Chokkasandra",
+      "listings": 1,
+      "median_price_per_sqft": 3882.3529411764707,
+      "known_to_model": false
+    },
+    {
+      "name": "Sir M V Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 2727.2727272727275,
+      "known_to_model": false
+    },
+    {
+      "name": "St. John's Road",
+      "listings": 1,
+      "median_price_per_sqft": 7281.553398058252,
+      "known_to_model": false
+    },
+    {
+      "name": "Sathanur",
+      "listings": 1,
+      "median_price_per_sqft": 6790.123456790124,
+      "known_to_model": false
+    },
+    {
+      "name": "kanakapura road",
+      "listings": 1,
+      "median_price_per_sqft": 3495.2727272727275,
+      "known_to_model": false
+    },
+    {
+      "name": "Sundar Ram Shetty Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6181.818181818182,
+      "known_to_model": false
+    },
+    {
+      "name": "Kirloskar layout, Basaveshwarnagar",
+      "listings": 1,
+      "median_price_per_sqft": 4125.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Gaundanapalya",
+      "listings": 1,
+      "median_price_per_sqft": 4554.455445544554,
+      "known_to_model": false
+    },
+    {
+      "name": "JakkurYelahanka",
+      "listings": 1,
+      "median_price_per_sqft": 5474.4525547445255,
+      "known_to_model": false
+    },
+    {
+      "name": "Bahubali Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 9523.809523809523,
+      "known_to_model": false
+    },
+    {
+      "name": "Cambridge road",
+      "listings": 1,
+      "median_price_per_sqft": 11000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Howthinarayanappa Garden",
+      "listings": 1,
+      "median_price_per_sqft": 5088.062622309198,
+      "known_to_model": false
+    },
+    {
+      "name": "Pulkeshi Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 7572.889057175313,
+      "known_to_model": false
+    },
+    {
+      "name": "banashankari stage iii sa",
+      "listings": 1,
+      "median_price_per_sqft": 6500.3543586109145,
+      "known_to_model": false
+    },
+    {
+      "name": "Palace Guttahalli",
+      "listings": 1,
+      "median_price_per_sqft": 10138.888888888889,
+      "known_to_model": false
+    },
+    {
+      "name": "Sampige Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6844.106463878327,
+      "known_to_model": false
+    },
+    {
+      "name": "Virgonagar",
+      "listings": 1,
+      "median_price_per_sqft": 3473.251028806584,
+      "known_to_model": false
+    },
+    {
+      "name": "Kudlu Village,",
+      "listings": 1,
+      "median_price_per_sqft": 4429.065743944637,
+      "known_to_model": false
+    },
+    {
+      "name": "Vyalikaval",
+      "listings": 1,
+      "median_price_per_sqft": 6818.181818181818,
+      "known_to_model": false
+    },
+    {
+      "name": "Banaswadi,",
+      "listings": 1,
+      "median_price_per_sqft": 6770.00949066751,
+      "known_to_model": false
+    },
+    {
+      "name": "Tippenahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4583.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Prestige Sunrise",
+      "listings": 1,
+      "median_price_per_sqft": 5857.142857142857,
+      "known_to_model": false
+    },
+    {
+      "name": "Srigandada Kaval",
+      "listings": 1,
+      "median_price_per_sqft": 4416.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Viswajit Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5545.454545454545,
+      "known_to_model": false
+    },
+    {
+      "name": "BDS Layout",
+      "listings": 1,
+      "median_price_per_sqft": 2500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Keerthi Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3205.128205128205,
+      "known_to_model": false
+    },
+    {
+      "name": "Ganga Nagar Extension",
+      "listings": 1,
+      "median_price_per_sqft": 6500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Reliable Woods Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4441.04134762634,
+      "known_to_model": false
+    },
+    {
+      "name": "Vibhutipura Extension",
+      "listings": 1,
+      "median_price_per_sqft": 3836.734693877551,
+      "known_to_model": false
+    },
+    {
+      "name": "Popular Colony",
+      "listings": 1,
+      "median_price_per_sqft": 4153.846153846154,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari 6th Stage ,Subramanyapura",
+      "listings": 1,
+      "median_price_per_sqft": 5917.15976331361,
+      "known_to_model": false
+    },
+    {
+      "name": "Gopal Reddy Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3571.4285714285716,
+      "known_to_model": false
+    },
+    {
+      "name": "sankeswari",
+      "listings": 1,
+      "median_price_per_sqft": 6864.146204148803,
+      "known_to_model": false
+    },
+    {
+      "name": "T c palya",
+      "listings": 1,
+      "median_price_per_sqft": 5666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Govindraja Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 4694.835680751174,
+      "known_to_model": false
+    },
+    {
+      "name": "Maragondana Halli, kr puram, old madras road",
+      "listings": 1,
+      "median_price_per_sqft": 4170.141784820684,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakapura Road",
+      "listings": 1,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Block Jayanagar",
+      "listings": 1,
+      "median_price_per_sqft": 10370.37037037037,
+      "known_to_model": false
+    },
+    {
+      "name": "Syndicate Bank Colony",
+      "listings": 1,
+      "median_price_per_sqft": 5500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "M C Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10208.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "BEL Layout",
+      "listings": 1,
+      "median_price_per_sqft": 7636.363636363636,
+      "known_to_model": false
+    },
+    {
+      "name": "RK Layout 2nd Stage",
+      "listings": 1,
+      "median_price_per_sqft": 6739.130434782609,
+      "known_to_model": false
+    },
+    {
+      "name": "Domlur Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakadasa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 7916.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Jayamahal Extension",
+      "listings": 1,
+      "median_price_per_sqft": 10800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Laxminarayana Layout",
+      "listings": 1,
+      "median_price_per_sqft": 9154.040404040405,
+      "known_to_model": false
+    },
+    {
+      "name": "Sahyadri Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10285.714285714286,
+      "known_to_model": false
+    },
+    {
+      "name": "Mathikere SBM colony",
+      "listings": 1,
+      "median_price_per_sqft": 10666.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "P Krishnappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5746.268656716418,
+      "known_to_model": false
+    },
+    {
+      "name": "6th Block Rajaji Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5937.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Koramangala Industrial Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "St Thomas Town",
+      "listings": 1,
+      "median_price_per_sqft": 5849.056603773585,
+      "known_to_model": false
+    },
+    {
+      "name": "Ckikkakammana Halli",
+      "listings": 1,
+      "median_price_per_sqft": 4656.319290465632,
+      "known_to_model": false
+    },
+    {
+      "name": "HAL 3rd Stage",
+      "listings": 1,
+      "median_price_per_sqft": 4083.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Vayunandana Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "EPIP AREA, WHITEFIELD",
+      "listings": 1,
+      "median_price_per_sqft": 7717.9344808439755,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Stage Domlur",
+      "listings": 1,
+      "median_price_per_sqft": 4814.814814814815,
+      "known_to_model": false
+    },
+    {
+      "name": "RMV extension stage 2, rmv extension",
+      "listings": 1,
+      "median_price_per_sqft": 10836.120401337792,
+      "known_to_model": false
+    },
+    {
+      "name": "Kalhalli",
+      "listings": 1,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Vijaya Bank Colony",
+      "listings": 1,
+      "median_price_per_sqft": 4428.571428571428,
+      "known_to_model": false
+    },
+    {
+      "name": "Lakkasandra",
+      "listings": 1,
+      "median_price_per_sqft": 3688.8888888888887,
+      "known_to_model": false
+    },
+    {
+      "name": "JP nagar 9th Phase,",
+      "listings": 1,
+      "median_price_per_sqft": 4702.808621815807,
+      "known_to_model": false
+    },
+    {
+      "name": "4th Block Jayanagar",
+      "listings": 1,
+      "median_price_per_sqft": 7777.777777777777,
+      "known_to_model": false
+    },
+    {
+      "name": "Karnataka Shabarimala",
+      "listings": 1,
+      "median_price_per_sqft": 5833.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Hanumagiri",
+      "listings": 1,
+      "median_price_per_sqft": 3454.5454545454545,
+      "known_to_model": false
+    },
+    {
+      "name": "Prasanth Extension",
+      "listings": 1,
+      "median_price_per_sqft": 3845.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Junnasandra",
+      "listings": 1,
+      "median_price_per_sqft": 6179.196704428425,
+      "known_to_model": false
+    },
+    {
+      "name": "Handenahalli",
+      "listings": 1,
+      "median_price_per_sqft": 2526.315789473684,
+      "known_to_model": false
+    },
+    {
+      "name": "manyata tech park",
+      "listings": 1,
+      "median_price_per_sqft": 4869.565217391304,
+      "known_to_model": false
+    },
+    {
+      "name": "Near Electronic City,",
+      "listings": 1,
+      "median_price_per_sqft": 4687.5,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari stage 2",
+      "listings": 1,
+      "median_price_per_sqft": 7500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Indranagar 100ft road defence colony",
+      "listings": 1,
+      "median_price_per_sqft": 1379.3103448275863,
+      "known_to_model": false
+    },
+    {
+      "name": "Wajid layout thanisandra",
+      "listings": 1,
+      "median_price_per_sqft": 3333.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Uvce Layout",
+      "listings": 1,
+      "median_price_per_sqft": 8403.361344537816,
+      "known_to_model": false
+    },
+    {
+      "name": "Gattigere",
+      "listings": 1,
+      "median_price_per_sqft": 5338.983050847458,
+      "known_to_model": false
+    },
+    {
+      "name": "Kannur",
+      "listings": 1,
+      "median_price_per_sqft": 4583.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "BEML Layout 5th stage",
+      "listings": 1,
+      "median_price_per_sqft": 4250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajarajeshwarinagar",
+      "listings": 1,
+      "median_price_per_sqft": 4250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Vasantapura main road",
+      "listings": 1,
+      "median_price_per_sqft": 3498.553519768563,
+      "known_to_model": false
+    },
+    {
+      "name": "Maruthi Extension",
+      "listings": 1,
+      "median_price_per_sqft": 9000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "S R Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4379.56204379562,
+      "known_to_model": false
+    },
+    {
+      "name": "Shirdi Sai Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 7083.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Sadduguntepalya",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Medi Agrahara",
+      "listings": 1,
+      "median_price_per_sqft": 6296.2962962962965,
+      "known_to_model": false
+    },
+    {
+      "name": "whitefiled",
+      "listings": 1,
+      "median_price_per_sqft": 3500.5347593582883,
+      "known_to_model": false
+    },
+    {
+      "name": "Madanayakahalli",
+      "listings": 1,
+      "median_price_per_sqft": 2833.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Jaladarsini Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Near ullas theater",
+      "listings": 1,
+      "median_price_per_sqft": 10789.473684210527,
+      "known_to_model": false
+    },
+    {
+      "name": "Saptagiri Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Vijayabank bank layout",
+      "listings": 1,
+      "median_price_per_sqft": 4363.636363636364,
+      "known_to_model": false
+    },
+    {
+      "name": "K R C kothanur",
+      "listings": 1,
+      "median_price_per_sqft": 3947.3684210526317,
+      "known_to_model": false
+    },
+    {
+      "name": "Cottonpet",
+      "listings": 1,
+      "median_price_per_sqft": 8823.529411764706,
+      "known_to_model": false
+    },
+    {
+      "name": "kanakapura main road",
+      "listings": 1,
+      "median_price_per_sqft": 3500.480307396734,
+      "known_to_model": false
+    },
+    {
+      "name": "Mailasandra",
+      "listings": 1,
+      "median_price_per_sqft": 4370.37037037037,
+      "known_to_model": false
+    },
+    {
+      "name": "Badrappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5866.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Puttappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10841.121495327103,
+      "known_to_model": false
+    },
+    {
+      "name": "Ananthanagar Phase 1,Electronic City , phase 2",
+      "listings": 1,
+      "median_price_per_sqft": 4517.716535433071,
+      "known_to_model": false
+    },
+    {
+      "name": "CQAL Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "DUO Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4564.820450395618,
+      "known_to_model": false
+    },
+    {
+      "name": "Gokaula Extension",
+      "listings": 1,
+      "median_price_per_sqft": 6000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "ravindra nagar, T.dasarahalli peenya",
+      "listings": 1,
+      "median_price_per_sqft": 6271.186440677966,
+      "known_to_model": false
+    },
+    {
+      "name": "1st Block BEL Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5519.480519480519,
+      "known_to_model": false
+    },
+    {
+      "name": "Hosahalli Extension",
+      "listings": 1,
+      "median_price_per_sqft": 6000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Bennigana Halli",
+      "listings": 1,
+      "median_price_per_sqft": 7250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Seethappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4941.176470588235,
+      "known_to_model": false
+    },
+    {
+      "name": "Bellandur,",
+      "listings": 1,
+      "median_price_per_sqft": 6518.987341772152,
+      "known_to_model": false
+    },
+    {
+      "name": "Kalkere Channasandra",
+      "listings": 1,
+      "median_price_per_sqft": 4416.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Shakthi Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Rainbow Drive",
+      "listings": 1,
+      "median_price_per_sqft": 9200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Block Koramangala",
+      "listings": 1,
+      "median_price_per_sqft": 9714.285714285714,
+      "known_to_model": false
+    },
+    {
+      "name": "Seshadripuram",
+      "listings": 1,
+      "median_price_per_sqft": 8064.5161290322585,
+      "known_to_model": false
+    },
+    {
+      "name": "Ganesha Block",
+      "listings": 1,
+      "median_price_per_sqft": 6519.3370165745855,
+      "known_to_model": false
+    },
+    {
+      "name": "2nd Block Jayanagar",
+      "listings": 1,
+      "median_price_per_sqft": 9700.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Malur Hosur Road",
+      "listings": 1,
+      "median_price_per_sqft": 3571.4285714285716,
+      "known_to_model": false
+    },
+    {
+      "name": "Lakshmipura Vidyaanyapura",
+      "listings": 1,
+      "median_price_per_sqft": 3428.5714285714284,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajanna Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3369.1756272401435,
+      "known_to_model": false
+    },
+    {
+      "name": "Escorts Colony",
+      "listings": 1,
+      "median_price_per_sqft": 3875.0,
+      "known_to_model": false
+    },
+    {
+      "name": "NTI Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4375.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Dasappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Sonam Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5524.861878453039,
+      "known_to_model": false
+    },
+    {
+      "name": "Arekempanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 7156.79895901106,
+      "known_to_model": false
+    },
+    {
+      "name": "MRCR Layout",
+      "listings": 1,
+      "median_price_per_sqft": 7556.675062972292,
+      "known_to_model": false
+    },
+    {
+      "name": "Shettihalli",
+      "listings": 1,
+      "median_price_per_sqft": 4285.714285714285,
+      "known_to_model": false
+    },
+    {
+      "name": "Ullal Road",
+      "listings": 1,
+      "median_price_per_sqft": 5588.235294117647,
+      "known_to_model": false
+    },
+    {
+      "name": "Jagajyothi layout",
+      "listings": 1,
+      "median_price_per_sqft": 4640.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Krishna Reddy Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4400.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kuvempu Layout",
+      "listings": 1,
+      "median_price_per_sqft": 7272.727272727273,
+      "known_to_model": false
+    },
+    {
+      "name": "Chickpet",
+      "listings": 1,
+      "median_price_per_sqft": 4371.584699453552,
+      "known_to_model": false
+    },
+    {
+      "name": "T G extension",
+      "listings": 1,
+      "median_price_per_sqft": 7916.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "8th Block Jayanagar",
+      "listings": 1,
+      "median_price_per_sqft": 10000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "rr nagar",
+      "listings": 1,
+      "median_price_per_sqft": 4285.714285714285,
+      "known_to_model": false
+    },
+    {
+      "name": "Venkateshpuram",
+      "listings": 1,
+      "median_price_per_sqft": 3840.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Mullur",
+      "listings": 1,
+      "median_price_per_sqft": 4525.964745116722,
+      "known_to_model": false
+    },
+    {
+      "name": "J.P.nagar 6th Phase.Sarakki Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6877.323420074349,
+      "known_to_model": false
+    },
+    {
+      "name": "Kothnur Narayanapura",
+      "listings": 1,
+      "median_price_per_sqft": 6007.751937984496,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddabele",
+      "listings": 1,
+      "median_price_per_sqft": 4800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Sadahalli",
+      "listings": 1,
+      "median_price_per_sqft": 3421.0526315789475,
+      "known_to_model": false
+    },
+    {
+      "name": "Sadanand Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 7407.407407407408,
+      "known_to_model": false
+    },
+    {
+      "name": "Whietfield,",
+      "listings": 1,
+      "median_price_per_sqft": 5843.768634466309,
+      "known_to_model": false
+    },
+    {
+      "name": "High grounds",
+      "listings": 1,
+      "median_price_per_sqft": 10000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Vasanthpura",
+      "listings": 1,
+      "median_price_per_sqft": 3499.497487437186,
+      "known_to_model": false
+    },
+    {
+      "name": "TR Mill Road, Chamarajpet",
+      "listings": 1,
+      "median_price_per_sqft": 6723.404255319149,
+      "known_to_model": false
+    },
+    {
+      "name": "Chokkahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Vikram Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Amrita Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3529.4117647058824,
+      "known_to_model": false
+    },
+    {
+      "name": "Billapura",
+      "listings": 1,
+      "median_price_per_sqft": 6179.775280898876,
+      "known_to_model": false
+    },
+    {
+      "name": "KHB Colony Extension",
+      "listings": 1,
+      "median_price_per_sqft": 7222.222222222223,
+      "known_to_model": false
+    },
+    {
+      "name": "sarjapura main road",
+      "listings": 1,
+      "median_price_per_sqft": 10416.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Anekal - Hosur Road",
+      "listings": 1,
+      "median_price_per_sqft": 5833.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Kamdhenu Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 4600.0,
+      "known_to_model": false
+    },
+    {
+      "name": "RMV",
+      "listings": 1,
+      "median_price_per_sqft": 8433.734939759037,
+      "known_to_model": false
+    },
+    {
+      "name": "Narayanappa Garden",
+      "listings": 1,
+      "median_price_per_sqft": 4745.762711864407,
+      "known_to_model": false
+    },
+    {
+      "name": "Vijay Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6956.521739130435,
+      "known_to_model": false
+    },
+    {
+      "name": "elachenahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4610.492845786964,
+      "known_to_model": false
+    },
+    {
+      "name": "KG Halli",
+      "listings": 1,
+      "median_price_per_sqft": 6933.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Veerabhadra Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5555.555555555556,
+      "known_to_model": false
+    },
+    {
+      "name": "Vidhyanagar Cross",
+      "listings": 1,
+      "median_price_per_sqft": 2909.090909090909,
+      "known_to_model": false
+    },
+    {
+      "name": "Kadarenahalli",
+      "listings": 1,
+      "median_price_per_sqft": 8750.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Punappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4198.473282442748,
+      "known_to_model": false
+    },
+    {
+      "name": "T R Mill Road",
+      "listings": 1,
+      "median_price_per_sqft": 6693.877551020408,
+      "known_to_model": false
+    },
+    {
+      "name": "Indira Nagar Stage 2",
+      "listings": 1,
+      "median_price_per_sqft": 8026.755852842809,
+      "known_to_model": false
+    },
+    {
+      "name": "Hommadevanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 5393.743257820927,
+      "known_to_model": false
+    },
+    {
+      "name": "T C Palya main Road",
+      "listings": 1,
+      "median_price_per_sqft": 4146.382978723404,
+      "known_to_model": false
+    },
+    {
+      "name": "1 Immadihalli",
+      "listings": 1,
+      "median_price_per_sqft": 2500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "AGB Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4833.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Bilal Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3076.923076923077,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakapura Main Road",
+      "listings": 1,
+      "median_price_per_sqft": 3499.9999999999995,
+      "known_to_model": false
+    },
+    {
+      "name": "Palanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 10759.175465057819,
+      "known_to_model": false
+    },
+    {
+      "name": "Suryanagar",
+      "listings": 1,
+      "median_price_per_sqft": 3000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Duvasapalya",
+      "listings": 1,
+      "median_price_per_sqft": 4084.0336134453783,
+      "known_to_model": false
+    },
+    {
+      "name": "Kengeri Satellite Town Stage II",
+      "listings": 1,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Uday Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Byrasandra Extension",
+      "listings": 1,
+      "median_price_per_sqft": 3501.9455252918287,
+      "known_to_model": false
+    },
+    {
+      "name": "Suragajakkanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 6000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "SK Garden",
+      "listings": 1,
+      "median_price_per_sqft": 9459.45945945946,
+      "known_to_model": false
+    },
+    {
+      "name": "PNS Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5574.614065180103,
+      "known_to_model": false
+    },
+    {
+      "name": "Sugama Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4358.353510895884,
+      "known_to_model": false
+    },
+    {
+      "name": "Behind Don Bosco Church",
+      "listings": 1,
+      "median_price_per_sqft": 9166.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "BHEL Layout",
+      "listings": 1,
+      "median_price_per_sqft": 7083.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Devara Jeevanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 3151.5151515151515,
+      "known_to_model": false
+    },
+    {
+      "name": "Bandepalya",
+      "listings": 1,
+      "median_price_per_sqft": 4266.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "HSR Layout 7th sector,",
+      "listings": 1,
+      "median_price_per_sqft": 8119.65811965812,
+      "known_to_model": false
+    },
+    {
+      "name": "Addischetan Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3678.9297658862874,
+      "known_to_model": false
+    },
+    {
+      "name": "Bhattarahalli",
+      "listings": 1,
+      "median_price_per_sqft": 5524.861878453039,
+      "known_to_model": false
+    },
+    {
+      "name": "7th Block Jayanagar",
+      "listings": 1,
+      "median_price_per_sqft": 10017.574692442882,
+      "known_to_model": false
+    },
+    {
+      "name": "Bande Nallasandra",
+      "listings": 1,
+      "median_price_per_sqft": 5416.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "HAL Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3880.597014925373,
+      "known_to_model": false
+    },
+    {
+      "name": "Vidya Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 7446.808510638298,
+      "known_to_model": false
+    },
+    {
+      "name": "8th block Koramangala",
+      "listings": 1,
+      "median_price_per_sqft": 8271.298593879239,
+      "known_to_model": false
+    },
+    {
+      "name": "SHANTHINAGAR",
+      "listings": 1,
+      "median_price_per_sqft": 6333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Someshwara Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10833.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Satyasaibaba Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3550.4201680672268,
+      "known_to_model": false
+    },
+    {
+      "name": "RR Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5246.913580246914,
+      "known_to_model": false
+    },
+    {
+      "name": "Jagadish Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6006.825938566553,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Phase Iti Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5502.183406113537,
+      "known_to_model": false
+    },
+    {
+      "name": "Ananthapura, T C palaya Main Road",
+      "listings": 1,
+      "median_price_per_sqft": 8823.529411764706,
+      "known_to_model": false
+    },
+    {
+      "name": "Deepanjali Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6896.551724137931,
+      "known_to_model": false
+    },
+    {
+      "name": "HOSUR RMAIN ROAD",
+      "listings": 1,
+      "median_price_per_sqft": 3825.136612021858,
+      "known_to_model": false
+    },
+    {
+      "name": "Konappana Agrahara",
+      "listings": 1,
+      "median_price_per_sqft": 4009.433962264151,
+      "known_to_model": false
+    },
+    {
+      "name": "Vinayaka Layout",
+      "listings": 1,
+      "median_price_per_sqft": 6296.2962962962965,
+      "known_to_model": false
+    },
+    {
+      "name": "Thirumalashettyhally",
+      "listings": 1,
+      "median_price_per_sqft": 3199.6285979572885,
+      "known_to_model": false
+    },
+    {
+      "name": "Bharathnagar",
+      "listings": 1,
+      "median_price_per_sqft": 9638.55421686747,
+      "known_to_model": false
+    },
+    {
+      "name": "Gandhi Bazar",
+      "listings": 1,
+      "median_price_per_sqft": 7407.407407407408,
+      "known_to_model": false
+    },
+    {
+      "name": "Jayanagar,",
+      "listings": 1,
+      "median_price_per_sqft": 8670.520231213874,
+      "known_to_model": false
+    },
+    {
+      "name": "Asthagrama Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3166.6666666666665,
+      "known_to_model": false
+    },
+    {
+      "name": "Rajarajesheari nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Dwaraka Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3923.076923076923,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari 6th Stage",
+      "listings": 1,
+      "median_price_per_sqft": 6015.037593984963,
+      "known_to_model": false
+    },
+    {
+      "name": "Chambenahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4273.504273504273,
+      "known_to_model": false
+    },
+    {
+      "name": "Kathriguppe IV Phase",
+      "listings": 1,
+      "median_price_per_sqft": 8036.80981595092,
+      "known_to_model": false
+    },
+    {
+      "name": "1Hoysalanagar",
+      "listings": 1,
+      "median_price_per_sqft": 5069.124423963133,
+      "known_to_model": false
+    },
+    {
+      "name": "PC Palaya",
+      "listings": 1,
+      "median_price_per_sqft": 5333.333333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Soppahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4032.2580645161293,
+      "known_to_model": false
+    },
+    {
+      "name": "Aavalahalli",
+      "listings": 1,
+      "median_price_per_sqft": 3554.237288135593,
+      "known_to_model": false
+    },
+    {
+      "name": "Virudhu Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6017.699115044248,
+      "known_to_model": false
+    },
+    {
+      "name": "Prakash Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6875.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Pillahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4842.105263157895,
+      "known_to_model": false
+    },
+    {
+      "name": "Ashok Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 8534.850640113798,
+      "known_to_model": false
+    },
+    {
+      "name": "Venkateswara Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3333.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkagubbi",
+      "listings": 1,
+      "median_price_per_sqft": 9128.251939753538,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari 2 nd Stage",
+      "listings": 1,
+      "median_price_per_sqft": 7500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Annapurneshwari Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "D Group Employees Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5454.545454545455,
+      "known_to_model": false
+    },
+    {
+      "name": "Rammana Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Raja Rajeshwari Nagara",
+      "listings": 1,
+      "median_price_per_sqft": 5270.006506180872,
+      "known_to_model": false
+    },
+    {
+      "name": "Thirupalya",
+      "listings": 1,
+      "median_price_per_sqft": 6341.463414634146,
+      "known_to_model": false
+    },
+    {
+      "name": "Off Bannergatta road",
+      "listings": 1,
+      "median_price_per_sqft": 5275.229357798165,
+      "known_to_model": false
+    },
+    {
+      "name": "Hoskote near",
+      "listings": 1,
+      "median_price_per_sqft": 4916.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Haralur Road,",
+      "listings": 1,
+      "median_price_per_sqft": 7277.628032345014,
+      "known_to_model": false
+    },
+    {
+      "name": "Adugodi",
+      "listings": 1,
+      "median_price_per_sqft": 5412.156536219817,
+      "known_to_model": false
+    },
+    {
+      "name": "kg halli jalhalli west",
+      "listings": 1,
+      "median_price_per_sqft": 8163.265306122449,
+      "known_to_model": false
+    },
+    {
+      "name": "Vasatha Vallbha Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3499.9999999999995,
+      "known_to_model": false
+    },
+    {
+      "name": "BAGUR ROAD",
+      "listings": 1,
+      "median_price_per_sqft": 2916.6666666666665,
+      "known_to_model": false
+    },
+    {
+      "name": "Annasandrapalya",
+      "listings": 1,
+      "median_price_per_sqft": 4285.714285714285,
+      "known_to_model": false
+    },
+    {
+      "name": "Panathur Road,",
+      "listings": 1,
+      "median_price_per_sqft": 5662.393162393162,
+      "known_to_model": false
+    },
+    {
+      "name": "Gkvk Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Shanthi Pura",
+      "listings": 1,
+      "median_price_per_sqft": 4000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Sampangirama Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5072.463768115942,
+      "known_to_model": false
+    },
+    {
+      "name": "Doctor Layout Rayasandra",
+      "listings": 1,
+      "median_price_per_sqft": 3982.3008849557523,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari Stage I",
+      "listings": 1,
+      "median_price_per_sqft": 5666.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Block Banashankari",
+      "listings": 1,
+      "median_price_per_sqft": 8176.564613303824,
+      "known_to_model": false
+    },
+    {
+      "name": "RBI Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5958.904109589041,
+      "known_to_model": false
+    },
+    {
+      "name": "Guni Agrahara",
+      "listings": 1,
+      "median_price_per_sqft": 10000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Madavara",
+      "listings": 1,
+      "median_price_per_sqft": 3500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Akash Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 4943.1230610134435,
+      "known_to_model": false
+    },
+    {
+      "name": "Shauhardha Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3929.2730844793714,
+      "known_to_model": false
+    },
+    {
+      "name": "Harohalli",
+      "listings": 1,
+      "median_price_per_sqft": 3984.6743295019155,
+      "known_to_model": false
+    },
+    {
+      "name": "Electronic city phase 1,",
+      "listings": 1,
+      "median_price_per_sqft": 3391.304347826087,
+      "known_to_model": false
+    },
+    {
+      "name": "Anathanagar",
+      "listings": 1,
+      "median_price_per_sqft": 4285.714285714285,
+      "known_to_model": false
+    },
+    {
+      "name": "adigondanhalli",
+      "listings": 1,
+      "median_price_per_sqft": 3500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Off Bannergatta Road",
+      "listings": 1,
+      "median_price_per_sqft": 5288.753799392097,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakapura Rod",
+      "listings": 1,
+      "median_price_per_sqft": 3500.383141762452,
+      "known_to_model": false
+    },
+    {
+      "name": "Krishna Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 8484.848484848484,
+      "known_to_model": false
+    },
+    {
+      "name": "MEI layout, Bagalgunte",
+      "listings": 1,
+      "median_price_per_sqft": 7500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Jeevanhalli",
+      "listings": 1,
+      "median_price_per_sqft": 2916.6666666666665,
+      "known_to_model": false
+    },
+    {
+      "name": "Gubbi Cross, Hennur Main Road",
+      "listings": 1,
+      "median_price_per_sqft": 8333.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Sabari Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5357.142857142857,
+      "known_to_model": false
+    },
+    {
+      "name": "Ashraya Layout",
+      "listings": 1,
+      "median_price_per_sqft": 4411.764705882353,
+      "known_to_model": false
+    },
+    {
+      "name": "Whitefield ECC Road",
+      "listings": 1,
+      "median_price_per_sqft": 5800.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Koppa",
+      "listings": 1,
+      "median_price_per_sqft": 2250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Maruthi nagar kogilu",
+      "listings": 1,
+      "median_price_per_sqft": 6500.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Banasawadi,",
+      "listings": 1,
+      "median_price_per_sqft": 6747.404844290658,
+      "known_to_model": false
+    },
+    {
+      "name": "Jayamahal",
+      "listings": 1,
+      "median_price_per_sqft": 5957.446808510638,
+      "known_to_model": false
+    },
+    {
+      "name": "Devasandra Extension",
+      "listings": 1,
+      "median_price_per_sqft": 2935.7798165137615,
+      "known_to_model": false
+    },
+    {
+      "name": "Sunkan palya",
+      "listings": 1,
+      "median_price_per_sqft": 3991.3700107874865,
+      "known_to_model": false
+    },
+    {
+      "name": "Gayathri Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 10227.272727272728,
+      "known_to_model": false
+    },
+    {
+      "name": "Old Mangammanapalya Road",
+      "listings": 1,
+      "median_price_per_sqft": 4375.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakapura Road,",
+      "listings": 1,
+      "median_price_per_sqft": 5042.462845010616,
+      "known_to_model": false
+    },
+    {
+      "name": "Hal old airport road",
+      "listings": 1,
+      "median_price_per_sqft": 9166.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Anantapuram",
+      "listings": 1,
+      "median_price_per_sqft": 4214.046822742475,
+      "known_to_model": false
+    },
+    {
+      "name": "Javarandoddi",
+      "listings": 1,
+      "median_price_per_sqft": 6172.83950617284,
+      "known_to_model": false
+    },
+    {
+      "name": "Ramanagara Channapatna",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Maheswari Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 6000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Banagirinagar",
+      "listings": 1,
+      "median_price_per_sqft": 7975.460122699386,
+      "known_to_model": false
+    },
+    {
+      "name": "Medaralli",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkajala",
+      "listings": 1,
+      "median_price_per_sqft": 5882.35294117647,
+      "known_to_model": false
+    },
+    {
+      "name": "Udayagiri",
+      "listings": 1,
+      "median_price_per_sqft": 5240.174672489083,
+      "known_to_model": false
+    },
+    {
+      "name": "pavitra paradise",
+      "listings": 1,
+      "median_price_per_sqft": 8636.363636363636,
+      "known_to_model": false
+    },
+    {
+      "name": "kadubisnahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4913.793103448276,
+      "known_to_model": false
+    },
+    {
+      "name": "Rahmath Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 7000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikkanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 4942.9657794676805,
+      "known_to_model": false
+    },
+    {
+      "name": "Halanayakanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 10855.263157894737,
+      "known_to_model": false
+    },
+    {
+      "name": "Air View Colony",
+      "listings": 1,
+      "median_price_per_sqft": 5318.181818181818,
+      "known_to_model": false
+    },
+    {
+      "name": "akshaya nagar t c palya",
+      "listings": 1,
+      "median_price_per_sqft": 10000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "mvj engineering college",
+      "listings": 1,
+      "median_price_per_sqft": 4710.833333333333,
+      "known_to_model": false
+    },
+    {
+      "name": "Raja Rajashweri Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 3200.0,
+      "known_to_model": false
+    },
+    {
+      "name": "basaveshwarnagar",
+      "listings": 1,
+      "median_price_per_sqft": 5600.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Banashankari 3rd stage, Vivekanandanagar",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "manyata",
+      "listings": 1,
+      "median_price_per_sqft": 4286.569717707443,
+      "known_to_model": false
+    },
+    {
+      "name": "LIC Colony",
+      "listings": 1,
+      "median_price_per_sqft": 9583.333333333334,
+      "known_to_model": false
+    },
+    {
+      "name": "Kumbalgodu",
+      "listings": 1,
+      "median_price_per_sqft": 5066.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Mallappa Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Versova Layout",
+      "listings": 1,
+      "median_price_per_sqft": 10810.81081081081,
+      "known_to_model": false
+    },
+    {
+      "name": "3rd Stage Raja Rajeshwari Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5000.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Dominic Layout",
+      "listings": 1,
+      "median_price_per_sqft": 3510.3139013452915,
+      "known_to_model": false
+    },
+    {
+      "name": "KAMAKIYA",
+      "listings": 1,
+      "median_price_per_sqft": 8181.818181818182,
+      "known_to_model": false
+    },
+    {
+      "name": "Wheelers Road",
+      "listings": 1,
+      "median_price_per_sqft": 7351.351351351352,
+      "known_to_model": false
+    },
+    {
+      "name": "Sadhguru Layout",
+      "listings": 1,
+      "median_price_per_sqft": 2149.2770613520906,
+      "known_to_model": false
+    },
+    {
+      "name": "Chikbasavanapura",
+      "listings": 1,
+      "median_price_per_sqft": 4918.0327868852455,
+      "known_to_model": false
+    },
+    {
+      "name": "Electronic City Phase 1,",
+      "listings": 1,
+      "median_price_per_sqft": 3333.3333333333335,
+      "known_to_model": false
+    },
+    {
+      "name": "Chuchangatta Colony",
+      "listings": 1,
+      "median_price_per_sqft": 3520.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Hanuman Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 5212.355212355213,
+      "known_to_model": false
+    },
+    {
+      "name": "Kengeri Satellite Town KHB Apartment",
+      "listings": 1,
+      "median_price_per_sqft": 4090.909090909091,
+      "known_to_model": false
+    },
+    {
+      "name": "Subhash Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 9166.666666666666,
+      "known_to_model": false
+    },
+    {
+      "name": "Jogupalya",
+      "listings": 1,
+      "median_price_per_sqft": 7222.222222222223,
+      "known_to_model": false
+    },
+    {
+      "name": "Doddanakunte",
+      "listings": 1,
+      "median_price_per_sqft": 5555.555555555556,
+      "known_to_model": false
+    },
+    {
+      "name": "Duddanahalli",
+      "listings": 1,
+      "median_price_per_sqft": 3507.4626865671644,
+      "known_to_model": false
+    },
+    {
+      "name": "Gulakamale",
+      "listings": 1,
+      "median_price_per_sqft": 4166.666666666667,
+      "known_to_model": false
+    },
+    {
+      "name": "Arishinakunte",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Jakkasandra",
+      "listings": 1,
+      "median_price_per_sqft": 6375.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Chellikere",
+      "listings": 1,
+      "median_price_per_sqft": 4227.941176470588,
+      "known_to_model": false
+    },
+    {
+      "name": "Kavika Layout",
+      "listings": 1,
+      "median_price_per_sqft": 5611.111111111111,
+      "known_to_model": false
+    },
+    {
+      "name": "Zuzuvadi",
+      "listings": 1,
+      "median_price_per_sqft": 6250.0,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakapura main Road",
+      "listings": 1,
+      "median_price_per_sqft": 3500.334448160535,
+      "known_to_model": false
+    },
+    {
+      "name": "Kanakapur main road",
+      "listings": 1,
+      "median_price_per_sqft": 4199.024390243902,
+      "known_to_model": false
+    },
+    {
+      "name": "Prasanna layout Herohalli",
+      "listings": 1,
+      "median_price_per_sqft": 7777.777777777777,
+      "known_to_model": false
+    },
+    {
+      "name": "Hadosiddapura",
+      "listings": 1,
+      "median_price_per_sqft": 5045.871559633028,
+      "known_to_model": false
+    },
+    {
+      "name": "Sarvobhogam Nagar",
+      "listings": 1,
+      "median_price_per_sqft": 9395.973154362417,
+      "known_to_model": false
+    }
+  ],
+  "rare_location_threshold": 10,
+  "library_versions": {
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  }
+}

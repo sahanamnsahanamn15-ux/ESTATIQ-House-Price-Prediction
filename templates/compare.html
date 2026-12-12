@@ -1,0 +1,178 @@
+
+{% extends "base.html" %}
+
+{% block title %}Property Comparison | ESTATIQ{% endblock %}
+{% block page_title %}Property Comparison{% endblock %}
+
+{% block content %}
+
+<section class="compare-page">
+
+    <div class="page-header">
+        <h2>Property Comparison Analysis</h2>
+        <p>Evaluate two properties side by side using ESTATIQ's trained machine learning model to compare their estimated market values and price per square foot.</p>
+    </div>
+
+    <form id="compare-form">
+
+        <div class="compare-property-grid">
+
+            <!-- PROPERTY A -->
+            <div class="card compare-property-card">
+                <h3>Property A – First Property</h3>
+                <p>Enter the specifications of the first property for evaluation.</p>
+
+                <div class="form-group">
+                    <label for="a-sqft">Total Built-up Area (sq. ft.)</label>
+                    <input type="number" id="a-sqft" min="1" required value="1200">
+                </div>
+
+                <div class="form-group">
+                    <label for="a-bhk">Number of Bedrooms (BHK)</label>
+                    <input type="number" id="a-bhk" min="1" required value="2">
+                </div>
+
+                <div class="form-group">
+                    <label for="a-bath">Number of Bathrooms</label>
+                    <input type="number" id="a-bath" min="0" required value="2">
+                </div>
+
+                <div class="form-group">
+                    <label for="a-balcony">Number of Balconies</label>
+                    <input type="number" id="a-balcony" min="0" required value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="a-location">Property Location</label>
+                    <input type="text" id="a-location" required value="Whitefield">
+                </div>
+
+                <div class="form-group">
+                    <label for="a-area-type">Property Area Classification</label>
+                    <select id="a-area-type" required>
+                        <option value="Super built-up Area">Super built-up Area</option>
+                        <option value="Built-up Area">Built-up Area</option>
+                        <option value="Carpet Area">Carpet Area</option>
+                        <option value="Plot Area">Plot Area</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="a-availability">Property Availability Status</label>
+                    <select id="a-availability" required>
+                        <option value="">Loading options...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- PROPERTY B -->
+            <div class="card compare-property-card">
+                <h3>Property B – Second Property</h3>
+                <p>Enter the specifications of the second property for evaluation.</p>
+
+                <div class="form-group">
+                    <label for="b-sqft">Total Built-up Area (sq. ft.)</label>
+                    <input type="number" id="b-sqft" min="1" required value="1500">
+                </div>
+
+                <div class="form-group">
+                    <label for="b-bhk">Number of Bedrooms (BHK)</label>
+                    <input type="number" id="b-bhk" min="1" required value="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="b-bath">Number of Bathrooms</label>
+                    <input type="number" id="b-bath" min="0" required value="3">
+                </div>
+
+                <div class="form-group">
+                    <label for="b-balcony">Number of Balconies</label>
+                    <input type="number" id="b-balcony" min="0" required value="2">
+                </div>
+
+                <div class="form-group">
+                    <label for="b-location">Property Location</label>
+                    <input type="text" id="b-location" required value="Sarjapur Road">
+                </div>
+
+                <div class="form-group">
+                    <label for="b-area-type">Property Area Classification</label>
+                    <select id="b-area-type" required>
+                        <option value="Super built-up Area">Super built-up Area</option>
+                        <option value="Built-up Area">Built-up Area</option>
+                        <option value="Carpet Area">Carpet Area</option>
+                        <option value="Plot Area">Plot Area</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="b-availability">Property Availability Status</label>
+                    <select id="b-availability" required>
+                        <option value="">Loading options...</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="compare-actions">
+            <button type="submit" class="btn btn-primary" id="compare-button">
+                Generate Property Comparison
+            </button>
+        </div>
+
+    </form>
+
+    <p id="compare-error" class="error-message" hidden></p>
+
+    <!-- COMPARISON RESULTS -->
+    <section id="compare-results" hidden>
+
+        <h2>Comparative Analysis Results</h2>
+        <p>Review the estimated property values and key pricing differences.</p>
+
+        <div class="compare-result-grid">
+
+            <div class="card compare-result-card">
+                <h3>Property A – First Property</h3>
+                <p>Estimated Market Value</p>
+                <h2 id="a-result-price">--</h2>
+                <p>Estimated Price per sq. ft.</p>
+                <h3 id="a-result-sqft">--</h3>
+            </div>
+
+            <div class="card compare-result-card">
+                <h3>Property B – Second Property</h3>
+                <p>Estimated Market Value</p>
+                <h2 id="b-result-price">--</h2>
+                <p>Estimated Price per sq. ft.</p>
+                <h3 id="b-result-sqft">--</h3>
+            </div>
+
+        </div>
+
+        <div class="card compare-difference-card">
+            <h3>Estimated Price Difference</h3>
+            <h2 id="price-difference">--</h2>
+            <p id="comparison-winner"></p>
+        </div>
+
+        <div class="card compare-chart-card">
+            <h3>Visual Property Price Comparison</h3>
+            <canvas id="compare-chart"></canvas>
+        </div>
+
+        <p class="compare-disclaimer">
+            The displayed values are machine learning-based estimates generated by ESTATIQ. Actual property prices may vary depending on market conditions and other factors.
+        </p>
+
+    </section>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/compare.js') }}"></script>
+{% endblock %}
